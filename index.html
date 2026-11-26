@@ -311,9 +311,9 @@ svg.chart text{font-family:var(--hud);font-weight:600;font-size:10px;fill:var(--
 @media (max-width:380px){.tabs{gap:5px}.tabs button{font-size:11.5px;padding-inline:2px}.spl-r{width:92px;height:118px}.vs{padding-left:100px}}
 </style>
 
-<canvas id="sky" aria-hidden="true"></canvas>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
   <div class="side">
   <div class="splashw"><div class="splashc"><header class="splash">
@@ -412,6 +412,10 @@ var Q=[
 
 /* ---- PROBABILITY ---- */
 {id:"p01",t:"prob",p:1,h:4,title:"Conditional expectation, out loud",d:"Twelve exercises from Blitzstein chapter 9 (Adam's law, Eve's law), solved aloud with no notes. This is the most-asked idea in trading interviews.",l:[["Stat 110",L.s110]]},
+{id:"p38",t:"prob",p:1,h:3.5,title:"Blitzstein chapter 7 exercises: joint distributions",d:"Eight end-of-chapter exercises across joint, marginal and conditional distributions, covariance and correlation, and the multinomial. Attempt each before reading anything. The Stat 110 strategic practice sets on these topics have full solutions, so use them to check.",l:[["Stat 110",L.s110]]},
+{id:"p39",t:"prob",p:1,h:3,title:"Blitzstein chapter 10 exercises: inequalities and limits",d:"Six exercises on Cauchy-Schwarz, Jensen, Markov and Chebyshev, plus two on the law of large numbers and the central limit theorem. Interviewers like 'bound this' and 'roughly how likely' questions.",l:[["Stat 110",L.s110]]},
+{id:"p40",t:"prob",p:1,h:2.5,title:"Blitzstein chapter 9 exercises, second round",d:"Six more conditional expectation exercises, different from the first drill's twelve. Include at least two where you condition on the first step.",l:[["Stat 110",L.s110]]},
+{id:"p41",t:"prob",p:2,h:2.5,title:"Blitzstein chapter 6 exercises: moments and MGFs",d:"Five exercises on means, variances, skew and moment generating functions, including finding the distribution of a sum with MGFs. Asked less often in trading interviews, so this is a flex drill.",l:[["Stat 110",L.s110]]},
 {id:"p02",t:"prob",p:1,h:4.5,title:"Blitzstein chapter 11, Markov chains, part 1",d:"Sections 11.1 to 11.3: the Markov property, classification of states, stationary distributions. Six exercises.",l:[["Stat 110",L.s110]]},
 {id:"p03",t:"prob",p:1,h:4.5,title:"Blitzstein chapter 11, part 2",d:"Section 11.4 on reversibility and random walks on graphs. Six exercises. Practise first-step analysis until setting up the equations is routine.",l:[["Stat 110",L.s110]]},
 {id:"p04",t:"prob",p:1,h:4,title:"Green Book 2.1 to 2.3",d:"Problem simplification, logic reasoning, thinking out of the box. "+GB},
@@ -952,14 +956,14 @@ function pow(x,y,txt){
    Every change is saved on the device first. When Supabase is set up in config.js and you are signed in,
    the whole state is one row per account. Newer state wins; if another device wrote since this one last
    synced, the two are merged (ticks from both are kept) before writing. */
-var CFG=window.WA_CONFIG||{}, SB=null, user=null, syncState="local", wt=null, busy=Promise.resolve(), lastPull=0, authMsg="", authBad=false;
+var CFG=window.WA_CONFIG||{}, SB=null, user=null, syncState="local", wt=null, busy=Promise.resolve(), lastPull=0, authMsg="", authBad=false, syncErr="", lastOk=0;
 var SEEN=LS+".seen";
 function seen(){try{return +localStorage.getItem(SEEN)||0}catch(e){return 0}}
 function setSeen(t){try{localStorage.setItem(SEEN,String(t))}catch(e){}}
 function cache(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function setSync(st){if(st===syncState)return;syncState=st;render()}
 function save(){S.ts=Date.now();cache();if(user){setSync("saving");clearTimeout(wt);wt=setTimeout(function(){wt=null;queue(push)},700)}render()}
-function queue(fn){busy=busy.then(fn).catch(function(){setSync("error")});return busy}
+function queue(fn){busy=busy.then(fn).catch(function(e){syncErr=(e&&(e.message||e.code||e.hint))?String(e.message||e.code)+(e.code&&e.message?" ("+e.code+")":""):"No connection";syncState="";setSync("error")});return busy}
 function merge(r,l){
   var o=norm(JSON.parse(JSON.stringify(r)));
   ["done","dtype","ev","keep"].forEach(function(k){o[k]=Object.assign({},r[k]||{},l[k]||{})});
@@ -976,7 +980,7 @@ function push(){
   return remote().then(function(r){
     if(r&&(r.ts||0)>seen()&&(r.ts||0)!==(S.ts||0)){S=norm(merge(r,S));S.ts=Date.now();cache()}
     var body=JSON.parse(JSON.stringify(S));
-    return write(body).then(function(){setSeen(body.ts);lastPull=Date.now();if(!wt)setSync("synced")});
+    return write(body).then(function(){setSeen(body.ts);lastPull=Date.now();syncErr="";lastOk=Date.now();if(!wt){syncState="";setSync("synced")}});
   });
 }
 function pull(){
@@ -989,7 +993,7 @@ function pull(){
       S=norm(r);cache();setSeen(r.ts||0);render();setSync("synced");return;
     }
     if((S.ts||0)>(r.ts||0))return push();
-    setSeen(r.ts||0);setSync("synced");
+    setSeen(r.ts||0);syncErr="";lastOk=Date.now();syncState="";setSync("synced");
   });
 }
 function initSync(){
@@ -1022,7 +1026,7 @@ function syncPanel(){
       '<label class="field">Password<input id="au-p" type="password" autocomplete="current-password" minlength="8" required></label>'+
       '<div class="acts"><button class="btn" type="submit" value="in">Sign in</button><button class="btn ghost" type="submit" value="up">Create account</button></div></form>';
   }else{
-    b='<p class="txt">'+syncDot()+"<b>"+esc(syncLabel())+"</b> · "+esc(user.email||"")+'</p><div class="acts"><button class="btn" data-act="sync-now">Sync now</button><button class="btn ghost" data-act="sync-out">Sign out</button></div>';
+    b='<p class="txt">'+syncDot()+"<b>"+esc(syncLabel())+"</b> · "+esc(user.email||"")+(lastOk?' · last synced '+new Date(lastOk).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"")+'</p>'+(syncState==="error"&&syncErr?'<p class="smsg bad">Sync failed: '+esc(syncErr)+"</p>":"")+'<div class="acts"><button class="btn" data-act="sync-now">Sync now</button><button class="btn ghost" data-act="sync-out">Sign out</button></div>';
   }
   if(authMsg)b+='<p class="smsg'+(authBad?" bad":"")+'">'+esc(authMsg)+"</p>";
   b+='<details class="dl2"><summary class="glab">Backup code</summary><p class="txt muted">Copy a code holding all your progress, or paste one to restore it. Use this to move progress without sync, or before you reset a phone.</p>'+
@@ -1032,7 +1036,7 @@ function syncPanel(){
 }
 document.addEventListener("click",function(ev){
   var el=ev.target.closest("[data-act]");if(!el)return;var act=el.dataset.act;
-  if(act==="sync-now"){queue(push).then(function(){toast("Synced")})}
+  if(act==="sync-now"){queue(pull).then(function(){if(syncState==="synced")toast("Synced");else toast("Sync failed, see Capsule")})}
   else if(act==="sync-out"){if(SB)SB.auth.signOut().then(function(){authMsg="Signed out. Progress stays saved on this device.";authBad=false;render()})}
   else if(act==="bk-copy"){var c=backupCode();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(function(){toast("Backup code copied")},function(){prompt("Copy this code",c)})}else prompt("Copy this code",c)}
   else if(act==="bk-load"){var t=(document.getElementById("bk-in").value||"").trim();if(!t){toast("Paste a code first");return}
@@ -1043,7 +1047,7 @@ document.addEventListener("submit",function(ev){
   var mode=ev.submitter&&ev.submitter.value==="up"?"up":"in",em=document.getElementById("au-e").value.trim(),pw=document.getElementById("au-p").value;
   if(!em||pw.length<8){authMsg="Enter your email and a password of at least 8 characters.";authBad=true;render();return}
   authMsg=mode==="up"?"Creating account…":"Signing in…";authBad=false;render();
-  var p=mode==="up"?SB.auth.signUp({email:em,password:pw}):SB.auth.signInWithPassword({email:em,password:pw});
+  var p=mode==="up"?SB.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}):SB.auth.signInWithPassword({email:em,password:pw});
   p.then(function(res){
     if(res.error){authMsg=res.error.message||"That did not work.";authBad=true;render();return}
     if(mode==="up"&&!res.data.session){authMsg="Account created. Open the confirmation email, tap the link, then come back here and sign in.";authBad=false;render();return}
