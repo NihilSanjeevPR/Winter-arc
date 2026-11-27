@@ -443,6 +443,8 @@ var Q=[
 {id:"p26",t:"prob",p:1,h:2.5,title:"Timed set A",d:"Twenty mixed problems at three minutes each from PuzzledQuant or the free QuantGuide questions. Score yourself honestly.",l:[["PuzzledQuant",L.pq],["QuantGuide",L.qg]]},
 {id:"p27",t:"prob",p:1,h:3,title:"Mosteller 31 to 40",d:"Next ten."},
 {id:"p28",t:"prob",p:1,h:3,title:"Mosteller 41 to 50",d:"Finish the book."},
+{id:"p42",t:"prob",p:2,h:4,title:"Green Book chapter 3: calculus and linear algebra",d:"Limits, derivatives, integration tricks, Taylor series, then vectors, determinants and eigenvalues. You know most of this from EE, so work the problems quickly and only slow down on the ones you miss. "+GB},
+{id:"p43",t:"prob",p:2,h:3.5,title:"Green Book chapter 7: algorithms and numerical methods",d:"Sorting, dynamic programming and numerical methods questions in interview style. Much of it overlaps with your DSA drills; treat it as revision with a quant flavour. "+GB},
 {id:"p29",t:"prob",p:2,h:4.5,title:"Brainstellar Hard, first 15",d:"Ten minutes each before you look. These are harder than most interview questions.",l:[["Brainstellar",L.bs]]},
 {id:"p30",t:"prob",p:1,h:2.5,title:"Timed set B",d:"Twenty more, three minutes each. Compare with set A.",l:[["PuzzledQuant",L.pq],["QuantGuide",L.qg]]},
 {id:"p31",t:"prob",p:1,h:1.5,title:"Mock interview 1",d:"Five problems in 45 minutes, aloud, recorded on your phone. Listen back once: where did you go silent?"},
@@ -844,8 +846,8 @@ function viewLibrary(){
   return syncPanel()+panel("","Your trainer","Same plan, different attitude",'<div class="voices">'+["v","w"].map(function(k){return '<button class="dbtn" data-act="voice" data-id="'+k+'" aria-pressed="'+(S.voice===k)+'"><b>'+VOICE[k].name+"</b><span>"+(k==="v"?"Direct, proud, no excuses":"Calm, precise, a little teasing")+"</span></button>"}).join("")+"</div>")+
     panel("","Chamber rules","",'<ol class="list"><li>Twenty minutes of your own attempt before any hint, video or AI. Re-solve from blank the next day.</li><li>Think aloud in every session.</li><li>Upsolve after every contest.</li><li>Mental math with no paper.</li><li>Friday evening is off. Any day can be a senzu day; mark it and the plan adjusts.</li><li>Seven hours of sleep.</li><li>No new tracks. Anything new replaces something.</li></ol>')+
     panel("prob","Probability and puzzles","",'<ul class="list">'+
-    li("Blitzstein and Hwang, Introduction to Probability",L.s110,"You are through chapter 10. Chapter 11 is next; chapter 12 is not needed.")+
-    li("Xinfeng Zhou, A Practical Guide to Quantitative Finance Interviews","","The Green Book. Chapters 2, 4 and 5.1 to 5.3. Skip stochastic calculus and the finance chapter.")+
+    li("Blitzstein and Hwang, Introduction to Probability",L.s110,"Read through chapter 10; exercises for chapters 6, 7, 9 and 10 come first, then chapter 11. Chapter 12 is not needed.")+
+    li("Xinfeng Zhou, A Practical Guide to Quantitative Finance Interviews","","The Green Book. Chapters 2, 4 and 5.1 to 5.3 first, then 3 and 7. Chapter 6 (finance) in spring. Skip 5.4, stochastic calculus.")+
     li("Brainstellar",L.bs,"Easy, then Medium on a timer.")+li("Mosteller, Fifty Challenging Problems in Probability","","All fifty.")+
     li("PuzzledQuant",L.pq,"Free timed practice.")+li("QuantGuide",L.qg,"Firm-tagged questions; the free tier is enough for now.")+li("Jane Street puzzle archive",L.jsp,"Stretch material once you are ahead.")+"</ul>")+
     panel("dsa","DSA and contests","",'<ul class="list">'+
