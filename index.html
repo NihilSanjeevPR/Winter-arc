@@ -361,7 +361,7 @@ var TRACKS={
   trade:{name:"Trading skills",when:"any time"}
 };
 var ORDER=["dsa","prob","hw","build","trade"];
-var BUD={full:{dsa:3,prob:2.5,hw:1.5,build:1,trade:.5},max:{dsa:4,prob:3,hw:1.5,build:1,trade:.5},half:{dsa:1.5,prob:1,hw:.5,build:.5,trade:.5},light:{dsa:1,prob:1,hw:0,build:0,trade:0},rest:{dsa:0,prob:0,hw:0,build:0,trade:0},off:{dsa:0,prob:0,hw:0,build:0,trade:0}};
+var BUD={full:{dsa:3,prob:2.5,hw:1.5,build:1,trade:.5},max:{dsa:3,prob:3.5,hw:1.5,build:1,trade:1},half:{dsa:1.5,prob:1,hw:.5,build:.5,trade:.5},light:{dsa:1,prob:1,hw:0,build:0,trade:0},rest:{dsa:0,prob:0,hw:0,build:0,trade:0},off:{dsa:0,prob:0,hw:0,build:0,trade:0}};
 var TYPES=["full","max","half","light","rest"], TLAB={full:"Full power · 8.5h",max:"Max power · 10h",half:"Half power · 4h",light:"Warm-up · 2h",rest:"Senzu day"}, CHIP={max:"10h",half:"half",light:"warm-up",rest:"senzu"};
 
 /* t track, p priority (1 core, 2 flex: first to move to spring when time runs short, 3 bonus: appears only when ahead), h hours */
@@ -447,8 +447,12 @@ var Q=[
 {id:"p43",t:"prob",p:2,h:3.5,title:"Green Book chapter 7: algorithms and numerical methods",d:"Sorting, dynamic programming and numerical methods questions in interview style. Much of it overlaps with your DSA drills; treat it as revision with a quant flavour. "+GB},
 {id:"p29",t:"prob",p:2,h:4.5,title:"Brainstellar Hard, first 15",d:"Ten minutes each before you look. These are harder than most interview questions.",l:[["Brainstellar",L.bs]]},
 {id:"p30",t:"prob",p:1,h:2.5,title:"Timed set B",d:"Twenty more, three minutes each. Compare with set A.",l:[["PuzzledQuant",L.pq],["QuantGuide",L.qg]]},
+{id:"p44",t:"prob",p:1,h:3,title:"QuantGuide, firm-tagged set",d:"Twenty questions tagged to trading firms, three minutes each, no paper. Every miss goes in the error log.",l:[["QuantGuide",L.qg]]},
+{id:"p45",t:"prob",p:1,h:2.5,title:"PuzzledQuant, timed set",d:"Fifteen questions on a timer. Say your reasoning aloud as if an interviewer were listening.",l:[["PuzzledQuant",L.pq]]},
 {id:"p31",t:"prob",p:1,h:1.5,title:"Mock interview 1",d:"Five problems in 45 minutes, aloud, recorded on your phone. Listen back once: where did you go silent?"},
 {id:"p32",t:"prob",p:1,h:2,title:"Classics drill 2",d:"The same list as drill 1, two minutes each this time."},
+{id:"p46",t:"prob",p:1,h:2,title:"Classics drill 3",d:"Every must-know classic, blind, ninety seconds each: Monty Hall, HH against HTH, gambler's ruin, noodle loops, birthday, hats, the 100 prisoners, the expected maximum of dice, the die reroll. Anything over time goes in the error log."},
+{id:"p47",t:"prob",p:2,h:3,title:"QuantGuide, second firm-tagged set",d:"Twenty more, harder ones this time. Compare your hit rate with the first set.",l:[["QuantGuide",L.qg]]},
 {id:"p33",t:"prob",p:1,h:1.5,title:"Mock interview 2",d:"With a friend if you can. They pick five problems and give hints only when you ask."},
 {id:"p34",t:"prob",p:3,h:6,title:"Bonus: Heard on the Street, quantitative chapter",d:"Timothy Crack's book. Thirty selected problems from the purely quantitative and logic chapter."},
 {id:"p35",t:"prob",p:3,h:4,title:"Bonus: three Jane Street monthly puzzles",d:"From the archive. Harder than interviews; good for stamina.",l:[["Puzzle archive",L.jsp]]},
@@ -486,6 +490,14 @@ var Q=[
 {id:"t11",t:"trade",p:1,h:2,due:"2027-01-25",lead:14,title:"Pricing a live game",d:"The ISTC Trading League makes markets on a simulated live sports match. Practise ten scenarios: price 'team A wins' as the score and the clock change, and say how your quote should move after each event.",l:[["ISTC",L.istc]]},
 {id:"t12",t:"trade",p:1,h:1,due:"2027-01-16",lead:8,title:"Read the Quantile and ISTC formats",d:"Read both rule sets as soon as they are published and work through any sample questions.",l:[["Quantile",L.qtl],["ISTC",L.istc]]},
 {id:"t13",t:"trade",p:2,h:1.5,title:"Figgie, ten more rounds",d:"This time with one goal: never hold a position you cannot explain.",l:[["Figgie",L.fig]]},
+{id:"t15",t:"trade",p:1,h:1.5,title:"Eighty in eight, sittings 4 to 6",d:"Three more sittings on different days. Aim to beat your best from the first three, with fewer wrong answers rather than more attempts.",l:[["TraderMath",L.tm]]},
+{id:"t16",t:"trade",p:1,h:1.5,title:"Market making, sessions 4 to 6",d:"Same format as before, against a friend or a Claude chat playing the customer, but harder products: the maximum of three dice, the number of aces in a five-card hand, the product of two dice. After each session, write down one quote you would change."},
+{id:"t17",t:"trade",p:1,h:1.5,title:"Betting games under time pressure",d:"Fifteen quick games: 'I roll a die, you can pay X to play, would you?', 'how much would you pay for this coin game?', 'when should you stop?'. Two minutes each, out loud, then check the expected value."},
+{id:"t18",t:"trade",p:1,h:1.5,title:"Mock trader interview 1",d:"Ask a Claude chat to run a 45-minute trader interview: five minutes of mental math, a market-making game, two probability questions and one estimation question. Ask for blunt feedback at the end and log it."},
+{id:"t19",t:"trade",p:2,h:2,title:"Options in two hours",d:"Calls, puts, payoff diagrams, put-call parity, and why an option is worth more when volatility rises. Enough to answer a basic options question in a trader interview; the full Green Book chapter 6 waits for spring."},
+{id:"t20",t:"trade",p:2,h:1.5,title:"Figgie with a strategy log",d:"Ten rounds. Before each, write the plan; after each, one line on what the other bots did and what you would do differently."},
+{id:"t21",t:"trade",p:1,h:1.5,title:"Mock trader interview 2",d:"The same format as the first, with new questions. Compare the feedback with the first one: did the same weakness come up?"},
+{id:"t22",t:"trade",p:2,h:1,title:"Number sequences, two more sets",d:"Pattern-spotting sets on a timer, of the kind used in online assessments."},
 {id:"t14",t:"trade",p:1,h:1,title:"Your market-making checklist",d:"One page in your own words: how you set fair value, how wide you quote and why, what you do after you get hit. You will reread this before every trading interview."},
 {id:"h01",t:"hw",p:1,h:1.5,due:"2026-12-01",lead:10,title:"RTOS: agree what finished means",d:"Message the Abhyuday lead before you write any code. Which board and sensors, which tasks the flight computer must run, who owns the flight logic, what you hand over, and by when. Write the answers in the team repo. The drills below assume FreeRTOS on the STM32H743; change them if the answers differ."},
 {id:"h02",t:"hw",p:1,h:3,title:"RTOS 1: tasks, scheduling, memory",d:"Shawn Hymel's Introduction to RTOS, parts 1 to 4, on your ESP32. Do each challenge yourself before you watch his solution.",l:[["Intro to RTOS, part 1",L.rtos],["FreeRTOS kernel book",L.frbook]]},
@@ -767,7 +779,7 @@ function viewPlan(){
   function step(label,key,val){return '<div class="step">'+label+'<div class="stepc"><button data-act="step" data-id="'+key+':-1" aria-label="'+label+': one day earlier">−</button><b>'+shortd(val)+'</b><button data-act="step" data-id="'+key+':1" aria-label="'+label+': one day later">+</button></div></div>'}
   h+=panel("","Hyperbolic Time Chamber","Next two weeks · tap a day to change its load",
     '<div class="calh">'+head+'</div><div class="cal">'+cal+'</div><p class="txt muted">Half power is 4 hours, a warm-up is 2. Mark trips home as senzu days (rest) now and the plan rebalances today.</p>'+
-    '<div class="glab">Plain days are</div><div class="voices">'+[["full","Full power","8.5h: DSA 3, probability 2.5"],["max","Max power","10h: DSA 4, probability 3"]].map(function(o){return '<button class="dbtn" data-act="base" data-id="'+o[0]+'" aria-pressed="'+(S.base===o[0])+'"><b>'+o[1]+"</b><span>"+o[2]+"</span></button>"}).join("")+"</div>"+
+    '<div class="glab">Plain days are</div><div class="voices">'+[["full","Full power","8.5h: DSA 3, probability 2.5"],["max","Max power","10h, quant-heavy: probability 3.5, trading 1, DSA 3"]].map(function(o){return '<button class="dbtn" data-act="base" data-id="'+o[0]+'" aria-pressed="'+(S.base===o[0])+'"><b>'+o[1]+"</b><span>"+o[2]+"</span></button>"}).join("")+"</div>"+
     '<div class="steps">'+step("Chamber opens","start",S.start)+step("Chamber closes","end",S.end)+"</div>");
   ORDER.forEach(function(t){
     var P=planTrack(t),pct=P.totalH?Math.min(100,Math.round(100*P.doneCore/P.totalH)):0,b="";
