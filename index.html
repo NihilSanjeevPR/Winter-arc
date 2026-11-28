@@ -1108,7 +1108,13 @@ window.addEventListener("resize",function(){sizeAura();drawAura(auraFrame)});
 if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",render)}
 if(!reduce){requestAnimationFrame(auraLoop);requestAnimationFrame(skyLoop)}else drawSky(0);
 initSync();
-if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+/* Updates: the app checks for a new version whenever it comes to the front, and reloads once when one has installed. */
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+  var swReg=null,hadCtl=!!navigator.serviceWorker.controller,reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadCtl){hadCtl=true;return}if(reloading)return;reloading=true;location.reload()});
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){swReg=r}).catch(function(){})});
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&swReg)swReg.update().catch(function(){})});
+}
 })();
 </script>
 </body>

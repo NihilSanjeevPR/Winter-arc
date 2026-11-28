@@ -1,5 +1,5 @@
-/* Winter Arc offline cache. Bump VERSION whenever a file changes. */
-const VERSION = "wa-2026-11-19.3";
+/* Winter Arc offline cache. VERSION changes on every build. */
+const VERSION = "wa-2026-11-28.141055";
 const FILES = [
   "./",
   "index.html",
@@ -25,13 +25,22 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-/* Same-origin files: serve from cache at once, refresh the cache in the background.
+/* The page and config.js: network first, so an update shows up the moment it is online; the saved copy only when offline.
+   Fonts, icons and the Supabase library: saved copy first (they never change within a version).
    Anything else (the Supabase API) goes straight to the network. */
+const FRESH = /(\/|index\.html|config\.js|manifest\.webmanifest)$/;
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
-  e.respondWith(caches.open(VERSION).then(c => c.match(e.request, {ignoreSearch: true}).then(hit => {
-    const net = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => hit);
-    return hit || net;
+  if (e.request.mode === "navigate" || FRESH.test(u.pathname)) {
+    e.respondWith(fetch(e.request, {cache: "no-store"}).then(r => {
+      if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); }
+      return r;
+    }).catch(() => caches.match(e.request, {ignoreSearch: true}).then(h => h || caches.match("index.html"))));
+    return;
+  }
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(hit => hit || fetch(e.request).then(r => {
+    if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); }
+    return r;
   })));
 });
