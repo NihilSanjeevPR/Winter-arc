@@ -1,5 +1,5 @@
 /* Winter Arc offline cache. VERSION changes on every build. */
-const VERSION = "wa-2026-11-29.133128";
+const VERSION = "wa-2026-11-29.133329";
 const FILES = [
   "./",
   "index.html",
