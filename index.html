@@ -188,6 +188,36 @@ details.donebox>summary{cursor:pointer;min-height:44px;display:flex;align-items:
 .dbtn[aria-pressed="true"] span{color:var(--onb)}
 .dbtn[aria-pressed="true"] b{padding-right:20px}
 .dbtn[aria-pressed="true"]::after{content:"";position:absolute;right:10px;top:6px;width:7px;height:14px;border:solid var(--onb);border-width:0 4px 4px 0;transform:rotate(42deg)}
+.gt{display:flex;align-items:center;gap:10px;padding:12px 0 2px}
+.gt b{transform:skewX(-9deg);background:var(--c,var(--raise));color:var(--onb);border:3px solid var(--ink);padding:0 9px 1px;font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1.5}
+.gt[data-t="admin"] b{background:var(--orange)}
+.gt:not([data-t]) b{background:var(--raise);color:var(--fg);border-color:var(--ctl)}
+.gt span{font-family:var(--hud);font-style:italic;font-weight:700;font-size:13px;color:var(--muted)}
+.q.gq{border-top:0}
+.q.gq .qtick{min-height:44px;padding:6px 0;gap:10px}
+.q.gq .chk{width:24px;height:24px}
+.q.gq .qtick[aria-pressed="true"] .chk::after{left:5px;top:-1px;width:7px;height:13px}
+.q.gq .qt{font-size:15px;font-weight:600}
+.q.gq .qtx{display:flex;flex-direction:row;align-items:baseline;column-gap:10px;row-gap:0;flex-wrap:wrap}
+.q.gq .qm{display:inline}
+.gh{font-family:var(--hud);font-style:italic;font-weight:700;font-size:12.5px;color:var(--muted)}
+.q.gq.done .qt{text-decoration:line-through;opacity:.6}
+.gminis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 2px}
+.gmini{min-height:40px;border:3px solid var(--ctl);background:var(--raise);color:var(--fg);font-family:var(--hud);font-weight:700;font-style:italic;font-size:14px;text-transform:uppercase}
+.gmini[aria-pressed="true"]{background:var(--yellow);color:var(--onb);border-color:var(--ink)}
+.tl{list-style:none;margin:2px 0 0;padding:0}
+.tl li{position:relative;padding:5px 0 5px 18px;font-size:14.5px;line-height:1.35;color:var(--fg)}
+.tl li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;background:var(--c,var(--yellow));border:2px solid var(--ink);transform:rotate(45deg)}
+.tmrw .sub{margin-bottom:0}
+details.full{margin-top:18px}
+details.full>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:3px solid var(--ctl);background:var(--raise);color:var(--fg);transform:skewX(-6deg)}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary>*{transform:skewX(6deg)}
+details.full>summary span{font-family:var(--display);font-size:16px}
+details.full>summary span::after{content:"  ▾"}
+details.full[open]>summary span::after{content:"  ▴"}
+details.full>summary small{font-size:13px;color:var(--muted)}
+.fullb{padding-top:6px}
 input,select,textarea{font-size:16px}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{touch-action:manipulation}
@@ -677,10 +707,10 @@ function panel(t,label,sub,body,cls){return '<section class="pw'+(cls?" "+cls:""
 function linksHtml(l){if(!l||!l.length)return "";return '<p class="links">'+l.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+"</a>"}).join("")+"</p>"}
 function dueLabel(dd,due){return dd<0?(-dd)+" day"+(dd===-1?"":"s")+" late · "+shortd(due):dd===0?"Due today":dd===1?"Due tomorrow":"Due "+shortd(due)}
 function rowHtml(o){
-  var open=!!OPEN[o.id];
-  return '<div class="q'+(o.done?" done":"")+'"'+(o.t?' data-t="'+o.t+'"':"")+">"+
+  var open=!!OPEN[(o.glance?"g:":"")+o.id];
+  return '<div class="q'+(o.glance?" gq":"")+(o.done?" done":"")+'"'+(o.t?' data-t="'+o.t+'"':"")+">"+
     '<button class="qtick" data-act="tick" data-id="'+o.id+'" aria-pressed="'+!!o.done+'"><span class="chk"></span><span class="qtx"><span class="qt">'+esc(o.title)+"</span>"+(o.meta?'<span class="qm">'+o.meta+"</span>":"")+"</span></button>"+
-    '<button class="qx" data-act="open" data-id="'+o.id+'" aria-expanded="'+open+'" aria-label="Details: '+esc(o.title)+'"></button>'+
+    '<button class="qx" data-act="open" data-id="'+(o.glance?"g:":"")+o.id+'" aria-expanded="'+open+'" aria-label="Details: '+esc(o.title)+'"></button>'+
     (o.after?'<div class="qk">'+o.after+"</div>":"")+(open?'<div class="qd">'+o.body+"</div>":"")+"</div>";
 }
 function questHtml(q,opt){
@@ -770,8 +800,37 @@ function trialHtml(){
     '<p class="txt">Once a week, under a clock: best Zetamac of three, eight probability problems in 40 minutes, one virtual contest. These numbers are the truth; ticks only say you showed up.</p>'+
     '<form class="form" data-form="trial"><label class="field">Zetamac best<input id="tr-z" type="number" inputmode="numeric" min="0" max="200"></label><label class="field">Probability /8<input id="tr-p" type="number" inputmode="numeric" min="0" max="8"></label><label class="field">Contest solved<input id="tr-s" type="number" inputmode="numeric" min="0" max="12"></label><label class="field">Which contest<input id="tr-c" type="text" maxlength="40" placeholder="Div 3 #990"></label><button class="btn" type="submit">Log it</button></form>',"trial");
 }
+function glanceHtml(plans){
+  var td=today(),b="",tot=0,doneN=0,allN=0;
+  var urgent=A.filter(function(a){return (!S.done[a.id]||S.done[a.id]===td)&&(!a.from||a.from<=td)&&td<=a.gone&&diff(td,a.due)<=2});
+  if(urgent.length){b+='<div class="gt" data-t="admin"><b>Deadlines</b></div>';urgent.forEach(function(a){var done=!!S.done[a.id];allN++;if(done)doneN++;
+    b+=rowHtml({id:a.id,t:"admin",title:a.title,done:done,meta:'<span class="gh">'+dueLabel(diff(td,a.due),a.due)+"</span>",body:"<p>"+esc(a.d)+"</p>"+linksHtml(a.l),glance:1})})}
+  plans.forEach(function(P){
+    var T=todayList(P);if(!(T.b>0||T.doneT.length))return;var rows=T.doneT.concat(T.next);if(!rows.length)return;tot+=T.b;
+    b+='<div class="gt" data-t="'+P.t+'"><b>'+esc(TRACKS[P.t].name)+"</b><span>"+(T.b?hrs(T.b):"")+"</span></div>";
+    rows.forEach(function(q){var done=!!S.done[q.id];allN++;if(done)doneN++;
+      b+=rowHtml({id:q.id,t:q.t,title:q.title,done:done,meta:'<span class="gh">'+hrs(q.h)+"</span>",body:"<p>"+esc(q.d)+"</p>"+linksHtml(q.l),glance:1})});
+  });
+  var o=S.daily[td]||{};function m(key,t){return '<button class="gmini" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'">'+t+"</button>"}
+  b+='<div class="gt"><b>Gravity room</b><span>25 min</span></div><div class="gminis">'+m("z","Zetamac")+m("r","Re-solve")+m("e","Error log")+"</div>";
+  return panel("","Today at a glance",(tot?hrs(tot)+" · ":"")+doneN+" of "+allN+" done · tap to tick, arrow for details",b,"glance");
+}
+function tomorrowHtml(plans){
+  var td=today(),tm=addDays(td,1);if(tm>S.end)return "";var k=dayType(tm),b="",tot=0;
+  if(k==="rest"||k==="off")return panel("","Tomorrow","Senzu day · rest",'<p class="txt muted">Nothing scheduled. Recover.</p>',"tmrw");
+  plans.forEach(function(P){
+    var T=todayList(P),skip={};T.next.forEach(function(q){skip[q.id]=1});
+    var bud=BUD[k][P.t]||0,used=0,list=[];if(!bud)return;
+    P.active.forEach(function(q){if(skip[q.id]||used>=bud)return;list.push(q);used+=q.h});
+    if(!list.length)return;tot+=bud;
+    b+='<div class="gt" data-t="'+P.t+'"><b>'+esc(TRACKS[P.t].name)+"</b><span>"+hrs(bud)+'</span></div><ul class="tl">'+list.map(function(q){return '<li data-t="'+q.t+'">'+esc(q.title)+"</li>"}).join("")+"</ul>";
+  });
+  return panel("","Tomorrow",nice(tm)+" · "+(TLAB[k]||"")+" · if you finish today's list",b||'<p class="txt muted">Nothing left to deal.</p>',"tmrw");
+}
 function viewToday(){
-  var td=today(),k=dayType(td),plans=ORDER.map(planTrack),inArc=td>=S.start&&td<=S.end,c=coach(plans),h="";
+  var td=today(),k=dayType(td),plans=ORDER.map(planTrack),inArc=td>=S.start&&td<=S.end,c=coach(plans),h="",pre="";
+  if(inArc&&k!=="rest"){pre=glanceHtml(plans)+tomorrowHtml(plans)}
+  else if(inArc&&k==="rest"){pre=panel("","Today at a glance","Senzu day",'<p class="txt muted">Rest. Nothing to tick.</p>',"glance")+tomorrowHtml(plans)}
   h+='<section class="top"><div class="coach"><div class="sensei" aria-hidden="true" lang="ja">'+c.mark+'</div><div class="balloon"><span class="who">'+c.who+"</span>"+esc(c.msg)+(c.sub?"<small>"+esc(c.sub)+"</small>":"")+"</div></div>"+deadlinesHtml()+"</section>";
   if(inArc)h+=rivalHtml();
   if(inArc&&k!=="rest"){h+=sheetHtml(plans,true)+trialHtml()}
@@ -779,6 +838,8 @@ function viewToday(){
     h+=panel("","How the chamber works","",'<ul class="list"><li><b>Five tracks, each a queue.</b> Every day you are dealt the next drills from each one, sized to the hours you have.</li><li><b>Tick what you finish.</b> Every finished hour is ki, and an hour of damage to that week\'s opponent.</li><li><b>Ki raises your form,</b> from Base up to Ultra Ego. Speed on Zetamac unlocks Ultra Instinct.</li><li><b>Miss something and the plan moves.</b> It stays at the front tomorrow. Fall behind and flex drills shift to spring so the core still fits.</li><li><b>Senzu days are free.</b> Mark them in Chamber and nothing breaks.</li></ul>');
   }
   else if(td>S.end){h+=sheetHtml(plans,false)}
+  if(pre){var op=false;try{op=localStorage.getItem(LS+".full")==="1"}catch(e){}
+    return pre+'<details class="full" data-d="full"'+(op?" open":"")+'><summary><span>Full view</span><small>Coach, opponent, all deadlines, drill details, scouter check</small></summary><div class="fullb">'+h+"</div></details>"}
   return h;
 }
 function viewPlan(){
@@ -1111,7 +1172,7 @@ document.addEventListener("submit",function(ev){
   if(g.z==null&&g.p==null&&g.s==null){toast("Enter at least one number");return}
   S.logs.push(g);toast("Logged");save();
 });
-document.addEventListener("toggle",function(ev){var d=ev.target;if(d&&d.dataset&&d.dataset.d){if(d.open)OPEN[d.dataset.d]=1;else delete OPEN[d.dataset.d]}},true);
+document.addEventListener("toggle",function(ev){var d=ev.target;if(d&&d.dataset&&d.dataset.d){if(d.open)OPEN[d.dataset.d]=1;else delete OPEN[d.dataset.d];if(d.dataset.d==="full"){try{localStorage.setItem(LS+".full",d.open?"1":"0")}catch(e){}if(d.open&&typeof sizeAura==="function"){}}}},true);
 
 sizeAura();render();
 window.addEventListener("resize",function(){sizeAura();drawAura(auraFrame)});
