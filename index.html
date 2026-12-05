@@ -204,6 +204,7 @@ details.donebox>summary{cursor:pointer;min-height:44px;display:flex;align-items:
 .q.gq.done .qt{text-decoration:line-through;opacity:.6}
 .gminis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 2px}
 .gmini{min-height:40px;border:3px solid var(--ctl);background:var(--raise);color:var(--fg);font-family:var(--hud);font-weight:700;font-style:italic;font-size:14px;text-transform:uppercase}
+.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
 .gmini[aria-pressed="true"]{background:var(--yellow);color:var(--onb);border-color:var(--ink)}
 .tl{list-style:none;margin:2px 0 0;padding:0}
 .tl li{position:relative;padding:5px 0 5px 18px;font-size:14.5px;line-height:1.35;color:var(--fg)}
@@ -391,103 +392,112 @@ var TRACKS={
   trade:{name:"Trading skills",when:"any time"}
 };
 var ORDER=["dsa","prob","hw","build","trade"];
-var BUD={full:{dsa:3,prob:2.5,hw:1.5,build:1,trade:.5},max:{dsa:3,prob:3.5,hw:1.5,build:1,trade:1},half:{dsa:1.5,prob:1,hw:.5,build:.5,trade:.5},light:{dsa:1,prob:1,hw:0,build:0,trade:0},rest:{dsa:0,prob:0,hw:0,build:0,trade:0},off:{dsa:0,prob:0,hw:0,build:0,trade:0}};
+var BUD={full:{dsa:3,prob:2.5,hw:1.5,build:.75,trade:.75},max:{dsa:3,prob:3.5,hw:1.5,build:1,trade:1},half:{dsa:1.5,prob:1,hw:.5,build:.5,trade:.5},light:{dsa:1,prob:1,hw:0,build:0,trade:0},rest:{dsa:0,prob:0,hw:0,build:0,trade:0},off:{dsa:0,prob:0,hw:0,build:0,trade:0}};
 var TYPES=["full","max","half","light","rest"], TLAB={full:"Full power · 8.5h",max:"Max power · 10h",half:"Half power · 4h",light:"Warm-up · 2h",rest:"Senzu day"}, CHIP={max:"10h",half:"half",light:"warm-up",rest:"senzu"};
 
 /* t track, p priority (1 core, 2 flex: first to move to spring when time runs short, 3 bonus: appears only when ahead), h hours */
 var Q=[
-/* ---- DSA ---- */
+/* ---- DSA: AZ101 until 9 Dec, the queue from 10 Dec ---- */
 {id:"d01",t:"dsa",p:1,h:1,title:"Set up: accounts, template, compile script",d:"Codeforces and LeetCode accounts. One C++17 template with fast input/output. A one-line compile-and-run command you can type without thinking.",l:[CF]},
-{id:"d02",t:"dsa",p:1,h:2,title:"Time complexity and sorting",d:"Competitive Programmer's Handbook, chapters 1 to 3. Learn the rule of thumb: about 10^8 simple operations per second, so n = 10^5 needs O(n log n).",l:[["Handbook (PDF)",L.cph]]},
+{id:"az1",t:"dsa",p:1,h:3,due:"2026-12-09",lead:10,title:"AZ101, part 1 of 4",d:"Work through AZ101 in order, about a quarter of the course today. You already know the basics up to learncpp chapter 8, so play the videos at 1.5x and slow down only for what is new. Solve every practice problem yourself in your cp folder and run it with cr. The DSA queue starts on 10 Dec; AZ101 is the runway.",l:[["AZ101","https://maang.in/az101"]]},
+{id:"az2",t:"dsa",p:1,h:3.5,due:"2026-12-09",lead:10,title:"AZ101, part 2 of 4",d:"The next quarter. Type every STL example yourself: vector, pair, sort, set, map. You will use them in every coding test from now until July.",l:[["AZ101","https://maang.in/az101"]]},
+{id:"az3",t:"dsa",p:1,h:3.5,due:"2026-12-09",lead:10,title:"AZ101, part 3 of 4",d:"The next quarter. For every problem, write the time complexity in a comment before you submit. If it is above about 10^8 operations, find a better idea first.",l:[["AZ101","https://maang.in/az101"]]},
+{id:"az4",t:"dsa",p:1,h:3.5,due:"2026-12-09",lead:10,title:"AZ101, part 4 of 4",d:"Finish the course, then re-solve the three practice problems you found hardest from a blank file. If it is not finished by the end of 9 Dec, finish only what the AlgoZenith cohort needs and tick this anyway: proper DSA starts on 10 Dec.",l:[["AZ101","https://maang.in/az101"]]},
 {id:"d03",t:"dsa",p:1,h:3,n:5,title:"NeetCode: Arrays and Hashing, part 1",d:"Contains Duplicate, Valid Anagram, Two Sum, Group Anagrams, Top K Frequent Elements. Try each for 20 minutes, then watch the video even if you solved it.",l:[NC]},
+{id:"d06",t:"dsa",p:1,h:2.5,c:5,title:"CSES Introductory Problems 1 to 5",d:"Your first contest-style problems. Read the input format carefully; most wrong answers here are overflow, so use long long.",l:[CS]},
+{id:"d07",t:"dsa",p:2,h:2.5,c:5,title:"CSES Introductory Problems 6 to 10",d:"Same section, next five.",l:[CS]},
 {id:"d04",t:"dsa",p:1,h:3,n:4,title:"NeetCode: Arrays and Hashing, part 2",d:"Encode and Decode Strings, Product of Array Except Self, Valid Sudoku, Longest Consecutive Sequence.",l:[NC]},
 {id:"d05",t:"dsa",p:1,h:3.5,n:4,title:"NeetCode: Two Pointers",d:"Valid Palindrome, Two Sum II, 3Sum, Container With Most Water. Trapping Rain Water only if you have time.",l:[NC]},
-{id:"d06",t:"dsa",p:1,h:2.5,c:5,title:"CSES Introductory Problems 1 to 5",d:"Your first contest-style problems. Read the input format carefully; most wrong answers here are overflow, so use long long.",l:[CS]},
-{id:"d07",t:"dsa",p:1,h:2.5,c:5,title:"CSES Introductory Problems 6 to 10",d:"Same section, next five.",l:[CS]},
-{id:"d08",t:"dsa",p:1,h:4,n:4,title:"NeetCode: Sliding Window",d:"Best Time to Buy and Sell Stock, Longest Substring Without Repeating Characters, Longest Repeating Character Replacement, Permutation in String. Skip the two Hards for now.",l:[NC]},
-{id:"d09",t:"dsa",p:1,h:4.5,n:6,title:"NeetCode: Stack",d:"Valid Parentheses, Min Stack, Evaluate Reverse Polish Notation, Generate Parentheses, Daily Temperatures, Car Fleet.",l:[NC]},
 {id:"d10",t:"dsa",p:1,h:3.5,k:1,title:"Contest 1: a Codeforces Div 4 round, virtual",d:"Pick a recent Div 4 round and start it as a virtual contest. Full duration, no pausing. Afterwards, upsolve every problem you missed up to E.",l:[CF]},
+{id:"d08",t:"dsa",p:1,h:4,n:4,title:"NeetCode: Sliding Window",d:"Best Time to Buy and Sell Stock, Longest Substring Without Repeating Characters, Longest Repeating Character Replacement, Permutation in String. Skip the two Hards for now.",l:[NC]},
 {id:"d11",t:"dsa",p:1,h:5,n:6,title:"NeetCode: Binary Search",d:"Binary Search, Search a 2D Matrix, Koko Eating Bananas, Find Minimum in Rotated Sorted Array, Search in Rotated Sorted Array, Time Based Key-Value Store.",l:[NC]},
-{id:"d12",t:"dsa",p:1,h:4,title:"Prefix sums and binary search on the answer",d:"USACO Guide Silver: read 'Introduction to Prefix Sums' and 'Binary Search', then solve two problems from each module.",l:[UG]},
+{id:"d12",t:"dsa",p:1,h:4,title:"Prefix sums and binary search on the answer",d:"Learn it from the AlgoZenith lecture if it has come up, otherwise USACO Guide Silver 'Introduction to Prefix Sums' and 'Binary Search'. Then two problems from each. Binary search on the answer showed up in NK Securities' coding paper.",l:[UG]},
 {id:"d13",t:"dsa",p:1,h:4,c:6,title:"CSES Sorting and Searching 1 to 6",d:"Uses sort, set, map and two pointers. This section is the closest thing to real online-assessment questions.",l:[CS]},
-{id:"d14",t:"dsa",p:1,h:4,c:6,title:"CSES Sorting and Searching 7 to 12",d:"Next six in the same section.",l:[CS]},
 {id:"d15",t:"dsa",p:1,h:3.5,k:1,title:"Contest 2: a Div 3 round, virtual",d:"Full duration. Aim for A to C. Upsolve the first one you could not finish.",l:[CF]},
-{id:"d16",t:"dsa",p:2,h:4,n:6,title:"NeetCode: Linked List",d:"Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle, Reorder List, Remove Nth Node From End, Add Two Numbers. Rare in contests, common in software interviews.",l:[NC]},
+{id:"d09",t:"dsa",p:1,h:4.5,n:6,title:"NeetCode: Stack",d:"Valid Parentheses, Min Stack, Evaluate Reverse Polish Notation, Generate Parentheses, Daily Temperatures, Car Fleet.",l:[NC]},
+{id:"d43",t:"dsa",p:1,h:3.5,c:4,title:"Number theory you need for tests",d:"gcd, the sieve of Eratosthenes, fast exponentiation with a modulus, and the modular inverse for nCr mod a prime. Learn it from the AlgoZenith lecture if it has come up, otherwise USACO Guide 'Divisibility' and 'Modular Arithmetic'. Then CSES Exponentiation, Counting Divisors, Common Divisors, Binomial Coefficients. Graviton's and Tower's coding papers list number theory by name.",l:[UG,CS]},
+{id:"d20",t:"dsa",p:1,h:3.5,k:1,title:"Contest 3: a Div 3 round, virtual",d:"Full duration, then upsolve.",l:[CF]},
 {id:"d17",t:"dsa",p:1,h:3.5,n:6,title:"NeetCode: Trees, part 1",d:"Invert Binary Tree, Maximum Depth, Diameter, Balanced Binary Tree, Same Tree, Subtree of Another Tree. Get recursion on trees to feel automatic.",l:[NC]},
 {id:"d18",t:"dsa",p:1,h:3.5,n:5,title:"NeetCode: Trees, part 2",d:"Lowest Common Ancestor of a BST, Level Order Traversal, Right Side View, Count Good Nodes, Validate BST.",l:[NC]},
-{id:"d19",t:"dsa",p:1,h:3,n:2,title:"NeetCode: Trees, part 3",d:"Kth Smallest Element in a BST, Construct Binary Tree from Preorder and Inorder. Skip the Hards.",l:[NC]},
-{id:"d20",t:"dsa",p:1,h:3.5,k:1,title:"Contest 3: a Div 3 round, virtual",d:"Full duration, then upsolve.",l:[CF]},
-{id:"d21",t:"dsa",p:1,h:4.5,n:5,title:"NeetCode: Heap and Priority Queue",d:"Kth Largest Element in a Stream, Last Stone Weight, K Closest Points to Origin, Kth Largest Element in an Array, Task Scheduler.",l:[NC]},
-{id:"d22",t:"dsa",p:2,h:5,n:6,title:"NeetCode: Backtracking",d:"Subsets, Combination Sum, Permutations, Subsets II, Word Search, Palindrome Partitioning.",l:[NC]},
-{id:"d23",t:"dsa",p:1,h:4,n:3,title:"Graphs 1: traversal and flood fill",d:"USACO Guide Silver: 'Graph Traversal' and 'Flood Fill'. Then NeetCode: Number of Islands, Max Area of Island, Clone Graph.",l:[UG,NC]},
+{id:"d23",t:"dsa",p:1,h:3,n:3,title:"Graphs 1: traversal and flood fill",d:"Learn traversal from the AlgoZenith lecture if it has come up, otherwise USACO Guide Silver 'Graph Traversal' and 'Flood Fill'. Then NeetCode: Number of Islands, Max Area of Island, Clone Graph.",l:[UG,NC]},
 {id:"d24",t:"dsa",p:1,h:5,n:6,title:"Graphs 2: BFS, DFS and cycles",d:"Rotting Oranges, Pacific Atlantic Water Flow, Surrounded Regions, Course Schedule, Course Schedule II, Graph Valid Tree.",l:[NC]},
-{id:"d25",t:"dsa",p:1,h:4,c:5,title:"CSES Graph Algorithms 1 to 5",d:"Counting Rooms through Building Teams. Grid BFS and connected components in contest form.",l:[CS]},
 {id:"d26",t:"dsa",p:1,h:3.5,k:1,title:"Contest 4: a Div 3 round, virtual",d:"Full duration, then upsolve.",l:[CF]},
 {id:"d27",t:"dsa",p:1,h:4,n:5,title:"Dynamic programming 1",d:"Climbing Stairs, Min Cost Climbing Stairs, House Robber, House Robber II, Coin Change. For each, write the state and the transition in words before coding.",l:[NC]},
 {id:"d28",t:"dsa",p:1,h:3.5,n:5,title:"Dynamic programming 2",d:"Longest Palindromic Substring, Decode Ways, Maximum Product Subarray, Word Break, Longest Increasing Subsequence.",l:[NC]},
 {id:"d29",t:"dsa",p:1,h:5,title:"AtCoder DP contest, A to F",d:"Frog 1, Frog 2, Vacation, Knapsack 1, Knapsack 2, LCS. The cleanest DP practice set there is.",l:[["AtCoder DP",L.atdp]]},
-{id:"d30",t:"dsa",p:1,h:3.5,c:4,title:"CSES Dynamic Programming 1 to 4",d:"Dice Combinations onward.",l:[CS]},
-{id:"d31",t:"dsa",p:1,h:3.5,c:4,title:"CSES Dynamic Programming 5 to 8",d:"Next four.",l:[CS]},
 {id:"d32",t:"dsa",p:1,h:3.5,k:1,title:"Contest 5: a Div 2 round, virtual",d:"Target A and B, attempt C. Upsolve C afterwards whatever happens.",l:[CF]},
-{id:"d33",t:"dsa",p:1,h:4,n:5,title:"Dynamic programming on grids and two sequences",d:"Unique Paths, Longest Common Subsequence, Best Time to Buy and Sell Stock with Cooldown, Coin Change II, Target Sum.",l:[NC]},
-{id:"d34",t:"dsa",p:2,h:5,title:"AtCoder DP contest, G to M",d:"Longest Path through Candies. Harder; this is where DP starts to feel like contest DP.",l:[["AtCoder DP",L.atdp]]},
-{id:"d35",t:"dsa",p:2,h:5,n:7,title:"NeetCode: Greedy and Intervals",d:"Maximum Subarray, Jump Game, Jump Game II, Gas Station, Insert Interval, Merge Intervals, Non-overlapping Intervals.",l:[NC]},
-{id:"d36",t:"dsa",p:1,h:5,c:2,title:"Shortest paths and union-find",d:"USACO Guide Gold: 'Shortest Paths with Non-Negative Edge Weights' and 'Disjoint Set Union'. Then CSES Shortest Routes I and Road Construction.",l:[UG,CS]},
-{id:"d37",t:"dsa",p:2,h:3.5,c:2,title:"Topological sort",d:"USACO Guide Gold 'Topological Sort', then CSES Course Schedule and Longest Flight Route.",l:[UG,CS]},
 {id:"d38",t:"dsa",p:1,h:3.5,k:1,title:"Your first rated Codeforces round",d:"Any live Div 3 or Div 2. The rating you get does not matter; sitting a live round does. Upsolve after.",l:[CF]},
-{id:"d39",t:"dsa",p:1,h:4,k:1,title:"Codefest rehearsal",d:"Run last year's IICPC Codefest prelims mirror as a virtual contest, then upsolve. This tells you where you stand before the real prelims.",l:[["Prelims mirror",L.cfm]]},
+{id:"d21",t:"dsa",p:2,h:4.5,n:5,title:"NeetCode: Heap and Priority Queue",d:"Kth Largest Element in a Stream, Last Stone Weight, K Closest Points to Origin, Kth Largest Element in an Array, Task Scheduler.",l:[NC]},
+{id:"d14",t:"dsa",p:2,h:4,c:6,title:"CSES Sorting and Searching 7 to 12",d:"Next six in the same section.",l:[CS]},
+{id:"d30",t:"dsa",p:2,h:3.5,c:4,title:"CSES Dynamic Programming 1 to 4",d:"Dice Combinations onward.",l:[CS]},
+{id:"d25",t:"dsa",p:2,h:4,c:5,title:"CSES Graph Algorithms 1 to 5",d:"Counting Rooms through Building Teams. Grid BFS and connected components in contest form.",l:[CS]},
+{id:"d35",t:"dsa",p:2,h:5,n:7,title:"NeetCode: Greedy and Intervals",d:"Maximum Subarray, Jump Game, Jump Game II, Gas Station, Insert Interval, Merge Intervals, Non-overlapping Intervals.",l:[NC]},
+{id:"d36",t:"dsa",p:2,h:5,c:2,title:"Shortest paths and union-find",d:"USACO Guide Gold: 'Shortest Paths with Non-Negative Edge Weights' and 'Disjoint Set Union'. Then CSES Shortest Routes I and Road Construction.",l:[UG,CS]},
+{id:"d39",t:"dsa",p:2,h:4,k:1,title:"Codefest rehearsal",d:"Run last year's IICPC Codefest prelims mirror as a virtual contest, then upsolve. This tells you where you stand before the real prelims.",l:[["Prelims mirror",L.cfm]]},
+{id:"d44",t:"dsa",p:2,h:2.5,title:"C++ the way quant firms ask it",d:"Classes, constructors, virtual functions and why a base class needs a virtual destructor, const and static members, references against pointers. NK Securities and Graviton both ask these in interviews or on paper. Write a tiny example of each and explain it aloud."},
+{id:"d16",t:"dsa",p:2,h:4,n:6,title:"NeetCode: Linked List",d:"Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle, Reorder List, Remove Nth Node From End, Add Two Numbers. Rare in contests, common in software interviews.",l:[NC]},
+{id:"d22",t:"dsa",p:2,h:5,n:6,title:"NeetCode: Backtracking",d:"Subsets, Combination Sum, Permutations, Subsets II, Word Search, Palindrome Partitioning.",l:[NC]},
+{id:"d33",t:"dsa",p:2,h:4,n:5,title:"Dynamic programming on grids and two sequences",d:"Unique Paths, Longest Common Subsequence, Best Time to Buy and Sell Stock with Cooldown, Coin Change II, Target Sum.",l:[NC]},
+{id:"d19",t:"dsa",p:2,h:3,n:2,title:"NeetCode: Trees, part 3",d:"Kth Smallest Element in a BST, Construct Binary Tree from Preorder and Inorder. Skip the Hards.",l:[NC]},
+{id:"d31",t:"dsa",p:2,h:3.5,c:4,title:"CSES Dynamic Programming 5 to 8",d:"Next four.",l:[CS]},
+{id:"d37",t:"dsa",p:2,h:3.5,c:2,title:"Topological sort",d:"USACO Guide Gold 'Topological Sort', then CSES Course Schedule and Longest Flight Route.",l:[UG,CS]},
+{id:"d34",t:"dsa",p:2,h:5,title:"AtCoder DP contest, G to M",d:"Longest Path through Candies. Harder; this is where DP starts to feel like contest DP.",l:[["AtCoder DP",L.atdp]]},
 {id:"d40",t:"dsa",p:3,h:5,c:6,title:"Bonus: CSES Range Queries 1 to 6",d:"Prefix sums, then your first Fenwick tree or segment tree.",l:[CS]},
 {id:"d41",t:"dsa",p:3,h:4,n:8,title:"Bonus: bit manipulation and math",d:"NeetCode Bit Manipulation and Math sections, Easy and Medium only.",l:[NC]},
 {id:"d42",t:"dsa",p:3,h:7,k:2,title:"Bonus: two more virtual contests",d:"Div 2 rounds. Upsolve one problem past where you stopped.",l:[CF]},
+{id:"d45",t:"dsa",p:3,h:4,title:"Bonus: bitmask DP",d:"USACO Guide Gold 'Bitmask DP', then two problems. NK Securities' online test has asked bitmask DP. A spring topic unless you are well ahead.",l:[UG]},
 
-/* ---- PROBABILITY ---- */
+/* ---- PROBABILITY: finish Blitzstein, then Green Book and Mosteller, then test rehearsal ---- */
 {id:"p01",t:"prob",p:1,h:3.5,title:"Chapter 9, part 1 of 4",d:"Every exercise in Blitzstein chapter 9 (conditional expectation, Adam's and Eve's laws), in order. Check circled-s ones against the Stat 110 solutions; check the rest with a quick simulation or a separate Claude chat that only checks your working. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p06",t:"prob",p:1,h:2.5,title:"Brainstellar Easy, first half",d:"No paper. Say the answer and the reasoning aloud before you check.",l:[["Brainstellar",L.bs]]},
 {id:"p40",t:"prob",p:1,h:3.5,title:"Chapter 9, part 2 of 4",d:"Carry on in order. Condition on the first step whenever you can. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
-{id:"p04",t:"prob",p:1,h:4,title:"Green Book 2.1 to 2.3",d:"Problem simplification, logic reasoning, thinking out of the box. "+GB},
 {id:"p52",t:"prob",p:1,h:3.5,title:"Chapter 9, part 3 of 4",d:"Carry on in order. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p07",t:"prob",p:1,h:2.5,title:"Brainstellar Easy, second half",d:"Finish the Easy set.",l:[["Brainstellar",L.bs]]},
 {id:"p53",t:"prob",p:1,h:3,title:"Chapter 9, part 4 of 4",d:"Finish the chapter, then re-solve the three you found hardest from a blank page. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
-{id:"p05",t:"prob",p:1,h:3,title:"Green Book 2.4 to 2.5",d:"Application of symmetry, series summation."},
 {id:"p50",t:"prob",p:1,h:3.5,title:"Chapter 8, interview topics only",d:"About ten circled-s exercises on order statistics (the expected max or min of uniforms, P(max < x)), sums of uniforms (P(U1 + U2 < 1)), the Beta-Binomial story and Gamma as waiting time. Skip Jacobian-heavy problems. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p38",t:"prob",p:1,h:3.5,title:"Chapter 7, interview topics only",d:"About ten circled-s exercises: covariance of indicators (the variance of a count), two-variable expectations such as the expected distance between two uniforms, P(X < Y), and the multinomial. Skip bivariate normal detail. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p41",t:"prob",p:1,h:2,title:"Chapter 6, interview topics only",d:"About six circled-s exercises: means and variances of sums, symmetry, and finding the distribution of a sum with MGFs. Skip skewness and kurtosis. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p48",t:"prob",p:1,h:2.5,title:"Indicators and linearity, hard round",d:"Eight Blitzstein chapter 4 exercises that use indicator variables: expected number of fixed points, of runs, of distinct values, of matching pairs. This is the single most useful trick in trader interviews.",l:[["Stat 110",L.s110]]},
 {id:"p49",t:"prob",p:1,h:2.5,title:"Conditioning and Bayes, hard round",d:"Eight harder Blitzstein chapter 2 exercises: conditioning on the right event, Bayes with several hypotheses, and at least two where the obvious answer is wrong. Say the trap out loud before solving.",l:[["Stat 110",L.s110]]},
-{id:"p08",t:"prob",p:1,h:4,title:"Green Book 4.1 to 4.2",d:"Basic probability definitions and set operations, combinatorial analysis."},
-{id:"p09",t:"prob",p:1,h:4,title:"Green Book 4.3",d:"Conditional probability and Bayes' formula. Every problem in this section is a known interview question."},
-{id:"p11",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 1",d:"About twelve problems, three minutes each on a timer. Mark the ones you missed.",l:[["Brainstellar",L.bs]]},
-{id:"p02",t:"prob",p:1,h:3,title:"Markov chains the interview way",d:"Skip Blitzstein's chapter 11 theory. Six problems solved with first-step equations: expected flips until HH and until HTH, gambler's ruin with a fair and an unfair coin, the expected rolls until a six, and a simple three-state chain. Write the states, then one equation per state."},
-{id:"p39",t:"prob",p:2,h:1.5,title:"Chapter 10, the interview part only",d:"Four problems: a central limit theorem approximation (the chance of more than 60 heads in 100 flips), one Markov or Chebyshev bound, and two Jensen 'which is bigger' questions. Skip the rest of the chapter.",l:[["Stat 110",L.s110]]},
-{id:"p10",t:"prob",p:2,h:5,title:"Green Book 2.6 to 2.9",d:"Pigeonhole principle, modular arithmetic, induction, proof by contradiction."},
-{id:"p12",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 2",d:"Next twelve, same rules.",l:[["Brainstellar",L.bs]]},
-{id:"p13",t:"prob",p:1,h:3.5,title:"Green Book 4.4",d:"Discrete and continuous distributions."},
-{id:"p14",t:"prob",p:1,h:4.5,title:"Green Book 4.5",d:"Expected value, variance and covariance. Linearity of expectation and indicator variables should become your first move."},
+{id:"p04",t:"prob",p:1,h:4,title:"Green Book 2.1 to 2.3",d:"Problem simplification, logic reasoning, thinking out of the box. "+GB},
 {id:"p15",t:"prob",p:1,h:2.5,title:"Mosteller 1 to 8",d:"Fifty Challenging Problems in Probability. Short problems, famous answers."},
+{id:"p08",t:"prob",p:1,h:4,title:"Green Book 4.1 to 4.2",d:"Basic probability definitions and set operations, combinatorial analysis."},
+{id:"p11",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 1",d:"About twelve problems, three minutes each on a timer. Mark the ones you missed.",l:[["Brainstellar",L.bs]]},
+{id:"p09",t:"prob",p:1,h:4,title:"Green Book 4.3",d:"Conditional probability and Bayes' formula. Every problem in this section is a known interview question."},
 {id:"p16",t:"prob",p:1,h:2.5,title:"Mosteller 9 to 15",d:"Next seven."},
-{id:"p17",t:"prob",p:1,h:3,title:"Order statistics",d:"Green Book 4.6, plus the order statistics section of Blitzstein chapter 8. Expected maximum and minimum of uniforms and of dice."},
-{id:"p18",t:"prob",p:1,h:3,title:"Classics drill 1",d:"From a blank page, aloud, five minutes each: Monty Hall, two children, expected flips to HH and to HT, HTH against HHT, gambler's ruin, noodle ends, birthday problem, 100 prisoners and drawers, expected maximum of two dice, coupon collector, breaking a stick into a triangle, optimal stopping on a die with rerolls."},
-{id:"p19",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 3",d:"Timed, three minutes each.",l:[["Brainstellar",L.bs]]},
-{id:"p20",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 4",d:"Finish the Medium set.",l:[["Brainstellar",L.bs]]},
-{id:"p21",t:"prob",p:1,h:5,title:"Green Book 5.1",d:"Markov chains: gambler's ruin, coin-sequence races, dice games. Solve each with first-step equations."},
+{id:"p05",t:"prob",p:1,h:3,title:"Green Book 2.4 to 2.5",d:"Application of symmetry, series summation."},
+{id:"p02",t:"prob",p:1,h:3,title:"Markov chains the interview way",d:"Skip Blitzstein's chapter 11 theory. Six problems solved with first-step equations: expected flips until HH and until HTH, gambler's ruin with a fair and an unfair coin, the expected rolls until a six, and a simple three-state chain. Write the states, then one equation per state."},
+{id:"p13",t:"prob",p:1,h:3.5,title:"Green Book 4.4",d:"Discrete and continuous distributions."},
+{id:"p12",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 2",d:"Next twelve, same rules.",l:[["Brainstellar",L.bs]]},
+{id:"p14",t:"prob",p:1,h:4.5,title:"Green Book 4.5",d:"Expected value, variance and covariance. Linearity of expectation and indicator variables should become your first move."},
 {id:"p22",t:"prob",p:1,h:2.5,title:"Mosteller 16 to 23",d:"Next eight."},
+{id:"p10",t:"prob",p:1,h:5,title:"Green Book 2.6 to 2.9",d:"Pigeonhole principle, modular arithmetic, induction, proof by contradiction."},
+{id:"p17",t:"prob",p:1,h:3,title:"Order statistics",d:"Green Book 4.6, plus the order statistics section of Blitzstein chapter 8. Expected maximum and minimum of uniforms and of dice."},
+{id:"p26",t:"prob",p:1,h:1.5,title:"Speed sprint 1: Optiver format",d:"Thirty unseen probability questions at 90 seconds each, scored +1 right and -1 wrong, as in Optiver's test. Take them from QuantGuide or PuzzledQuant. Skipping is allowed and often right. Log the score and the number you skipped.",l:[["QuantGuide",L.qg],["PuzzledQuant",L.pq]]},
+{id:"p18",t:"prob",p:1,h:3,title:"Classics drill 1",d:"From a blank page, aloud, five minutes each: Monty Hall, two children, expected flips to HH and to HT, HTH against HHT, gambler's ruin, noodle ends, birthday problem, 100 prisoners and drawers, expected maximum of two dice, coupon collector, breaking a stick into a triangle, optimal stopping on a die with rerolls."},
 {id:"p23",t:"prob",p:1,h:2.5,title:"Mosteller 24 to 30",d:"Next seven."},
-{id:"p24",t:"prob",p:1,h:4,title:"Green Book 5.2",d:"Martingales and random walks. Learn the stopping-time shortcut for expected durations."},
 {id:"p25",t:"prob",p:1,h:4,title:"Green Book 5.3",d:"Dynamic programming: dice games, optimal stopping, the secretary problem."},
-{id:"p26",t:"prob",p:1,h:2.5,title:"Timed set A",d:"Twenty mixed problems at three minutes each from PuzzledQuant or the free QuantGuide questions. Score yourself honestly.",l:[["PuzzledQuant",L.pq],["QuantGuide",L.qg]]},
-{id:"p27",t:"prob",p:1,h:3,title:"Mosteller 31 to 40",d:"Next ten."},
-{id:"p28",t:"prob",p:1,h:3,title:"Mosteller 41 to 50",d:"Finish the book."},
-{id:"p42",t:"prob",p:2,h:4,title:"Green Book chapter 3: calculus and linear algebra",d:"Limits, derivatives, integration tricks, Taylor series, then vectors, determinants and eigenvalues. You know most of this from EE, so work the problems quickly and only slow down on the ones you miss. "+GB},
-{id:"p43",t:"prob",p:2,h:3.5,title:"Green Book chapter 7: algorithms and numerical methods",d:"Sorting, dynamic programming and numerical methods questions in interview style. Much of it overlaps with your DSA drills; treat it as revision with a quant flavour. "+GB},
-{id:"p29",t:"prob",p:2,h:4.5,title:"Brainstellar Hard, first 15",d:"Ten minutes each before you look. These are harder than most interview questions.",l:[["Brainstellar",L.bs]]},
-{id:"p30",t:"prob",p:1,h:2.5,title:"Timed set B",d:"Twenty more, three minutes each. Compare with set A.",l:[["PuzzledQuant",L.pq],["QuantGuide",L.qg]]},
+{id:"p56",t:"prob",p:1,h:1.5,title:"Written paper 1: Graviton format",d:"Four unseen problems in 60 minutes with pen and paper: one counting, one conditional probability, one expectation, one strategy or game. Write full solutions as proofs, every case covered, as Graviton's on-campus paper expects. Then mark yourself against the official solution line by line: would a grader accept each step?"},
+{id:"p19",t:"prob",p:2,h:3,title:"Brainstellar Medium, set 3",d:"Timed, three minutes each.",l:[["Brainstellar",L.bs]]},
+{id:"p58",t:"prob",p:1,h:1.5,due:"2027-01-16",lead:7,title:"Quantile and Quantathon rehearsal",d:"Forty multiple-choice questions on probability, logic and puzzles in 60 minutes, the format of the Shaastra Quantathon prelims. Do it in the week before Quantile's 17 Jan round so the clock feels normal.",l:[["Quantile",L.qtl]]},
 {id:"p44",t:"prob",p:1,h:3,title:"QuantGuide, firm-tagged set",d:"Twenty questions tagged to trading firms, three minutes each, no paper. Every miss goes in the error log.",l:[["QuantGuide",L.qg]]},
-{id:"p45",t:"prob",p:1,h:2.5,title:"PuzzledQuant, timed set",d:"Fifteen questions on a timer. Say your reasoning aloud as if an interviewer were listening.",l:[["PuzzledQuant",L.pq]]},
+{id:"p30",t:"prob",p:1,h:1.5,title:"Speed sprint 2: Optiver format",d:"Thirty new questions, same rules: 90 seconds each, +1 and -1. Beat sprint 1 by guessing less, not by rushing.",l:[["QuantGuide",L.qg],["PuzzledQuant",L.pq]]},
 {id:"p31",t:"prob",p:1,h:1.5,title:"Mock interview 1",d:"Five problems in 45 minutes, aloud, recorded on your phone. Listen back once: where did you go silent?"},
-{id:"p32",t:"prob",p:1,h:2,title:"Classics drill 2",d:"The same list as drill 1, two minutes each this time."},
 {id:"p46",t:"prob",p:1,h:2,title:"Classics drill 3",d:"Every must-know classic, blind, ninety seconds each: Monty Hall, HH against HTH, gambler's ruin, noodle loops, birthday, hats, the 100 prisoners, the expected maximum of dice, the die reroll. Anything over time goes in the error log."},
-{id:"p47",t:"prob",p:2,h:3,title:"QuantGuide, second firm-tagged set",d:"Twenty more, harder ones this time. Compare your hit rate with the first set.",l:[["QuantGuide",L.qg]]},
+{id:"p45",t:"prob",p:2,h:2.5,title:"PuzzledQuant, timed set",d:"Fifteen questions on a timer. Say your reasoning aloud as if an interviewer were listening.",l:[["PuzzledQuant",L.pq]]},
 {id:"p33",t:"prob",p:1,h:1.5,title:"Mock interview 2",d:"With a friend if you can. They pick five problems and give hints only when you ask."},
+{id:"p27",t:"prob",p:2,h:3,title:"Mosteller 31 to 40",d:"Next ten."},
+{id:"p28",t:"prob",p:2,h:3,title:"Mosteller 41 to 50",d:"Finish the book."},
+{id:"p20",t:"prob",p:2,h:3,title:"Brainstellar Medium, set 4",d:"Finish the Medium set.",l:[["Brainstellar",L.bs]]},
+{id:"p57",t:"prob",p:2,h:1.5,title:"Written paper 2: Graviton format",d:"Four new problems, 60 minutes, full written proofs. Use Green Book chapter 2 problems you have not seen, or Brainstellar Hard."},
+{id:"p39",t:"prob",p:2,h:1.5,title:"Chapter 10, the interview part only",d:"Four problems: a central limit theorem approximation (the chance of more than 60 heads in 100 flips), one Markov or Chebyshev bound, and two Jensen 'which is bigger' questions. Skip the rest of the chapter.",l:[["Stat 110",L.s110]]},
+{id:"p21",t:"prob",p:2,h:5,title:"Green Book 5.1",d:"Markov chains: gambler's ruin, coin-sequence races, dice games. Solve each with first-step equations."},
+{id:"p24",t:"prob",p:2,h:4,title:"Green Book 5.2",d:"Martingales and random walks. Learn the stopping-time shortcut for expected durations."},
+{id:"p47",t:"prob",p:2,h:3,title:"QuantGuide, second firm-tagged set",d:"Twenty more, harder ones this time. Compare your hit rate with the first set.",l:[["QuantGuide",L.qg]]},
+{id:"p32",t:"prob",p:2,h:2,title:"Classics drill 2",d:"The same list as drill 1, two minutes each this time."},
+{id:"p29",t:"prob",p:2,h:4.5,title:"Brainstellar Hard, first 15",d:"Ten minutes each before you look. These are harder than most interview questions.",l:[["Brainstellar",L.bs]]},
+{id:"p42",t:"prob",p:3,h:4,title:"Green Book chapter 3: calculus and linear algebra",d:"Limits, derivatives, integration tricks, Taylor series, then vectors, determinants and eigenvalues. You know most of this from EE, so work the problems quickly and only slow down on the ones you miss. "+GB},
+{id:"p43",t:"prob",p:3,h:3.5,title:"Green Book chapter 7: algorithms and numerical methods",d:"Sorting, dynamic programming and numerical methods questions in interview style. Much of it overlaps with your DSA drills; treat it as revision with a quant flavour. "+GB},
 {id:"p03",t:"prob",p:3,h:4.5,title:"Bonus: Blitzstein chapter 11 theory",d:"Stationary distributions, reversibility and random walks on graphs. Rarely asked of intern traders; only if you are well ahead.",l:[["Stat 110",L.s110]]},
 {id:"p34",t:"prob",p:3,h:6,title:"Bonus: Heard on the Street, quantitative chapter",d:"Timothy Crack's book. Thirty selected problems from the purely quantitative and logic chapter."},
 {id:"p35",t:"prob",p:3,h:4,title:"Bonus: three Jane Street monthly puzzles",d:"From the archive. Harder than interviews; good for stamina.",l:[["Puzzle archive",L.jsp]]},
@@ -514,26 +524,26 @@ var Q=[
 /* ---- TRADING ---- */
 {id:"t01",t:"trade",p:1,h:2,title:"Read Jane Street's Probability and Markets guide",d:"Short and free. It explains what an interviewer means by 'make me a market'.",l:[["The guide (PDF)",L.jsg]]},
 {id:"t02",t:"trade",p:1,h:2,title:"Mental math toolkit",d:"Arthur Benjamin, Secrets of Mental Math, chapters 1 to 3: left-to-right addition, two-digit by one-digit, squaring two-digit numbers. Memorise halves through twelfths as decimals."},
-{id:"t03",t:"trade",p:1,h:1.5,title:"Market making, solo",d:"Six rounds. Make a two-sided market on the sum of three dice, then on heads in ten flips. Reveal one die or two flips and requote. Write down your fair value and why your spread is that wide."},
-{id:"t04",t:"trade",p:1,h:2,title:"Figgie, ten rounds",d:"Jane Street's trading card game, free in the browser. Play to learn what it feels like to trade with incomplete information.",l:[["Figgie",L.fig]]},
-{id:"t05",t:"trade",p:1,h:2,title:"Expected value and bet sizing",d:"Read up on the Kelly criterion, then six betting puzzles from Brainstellar or the Green Book. For each: what is the edge, and how much would you stake?",l:[["Brainstellar",L.bs]]},
-{id:"t06",t:"trade",p:1,h:1.5,title:"Estimation and calibration",d:"Twenty estimation questions (city populations, distances, counts). Give a 90% range for each. You are calibrated if 16 to 19 of the 20 ranges contain the truth."},
 {id:"t07",t:"trade",p:1,h:1.5,title:"Eighty questions in eight minutes, three sittings",d:"The Optiver-style arithmetic test, where wrong answers cost marks. Do three sittings on different days and log each score.",l:[["TraderMath",L.tm]]},
-{id:"t08",t:"trade",p:2,h:1,title:"Number sequences, two sets",d:"Pattern-spotting sets of the kind trading firms use in online assessments.",l:[["TraderMath",L.tm]]},
-{id:"t09",t:"trade",p:1,h:1.5,title:"Market making against a counterparty, three sessions",d:"A friend, or a Claude chat told to act as a customer who trades against your quotes and reveals information in stages. Thirty minutes each."},
+{id:"t08",t:"trade",p:1,h:1,title:"Number sequences, two sets: Optiver format",d:"Optiver's first test is 26 number sequences in 25 minutes, scored +1 and -1. Two timed sets: learn the usual patterns (differences of differences, alternating sequences, primes, squares and cubes, Fibonacci-style sums).",l:[["TraderMath",L.tm]]},
+{id:"t03",t:"trade",p:1,h:1.5,title:"Market making, solo",d:"Six rounds. Make a two-sided market on the sum of three dice, then on heads in ten flips. Reveal one die or two flips and requote. Write down your fair value and why your spread is that wide."},
+{id:"t05",t:"trade",p:1,h:2,title:"Expected value and bet sizing",d:"Read up on the Kelly criterion, then six betting puzzles from Brainstellar or the Green Book. For each: what is the edge, and how much would you stake? Tower's group discussion on betting strategies has turned into a Kelly question.",l:[["Brainstellar",L.bs]]},
+{id:"t04",t:"trade",p:1,h:2,title:"Figgie, ten rounds",d:"Jane Street's trading card game, free in the browser. Play to learn what it feels like to trade with incomplete information.",l:[["Figgie",L.fig]]},
 {id:"t10",t:"trade",p:1,h:2,due:"2027-01-17",lead:16,title:"Poker math",d:"Hand rankings, pot odds, equity, the expected value of a call. The first MIT Pokerbots lecture covers all of it.",l:[["MIT Pokerbots",L.mitpb]]},
+{id:"t06",t:"trade",p:1,h:1.5,title:"Estimation and calibration",d:"Twenty estimation questions (city populations, distances, counts). Give a 90% range for each. You are calibrated if 16 to 19 of the 20 ranges contain the truth."},
+{id:"t09",t:"trade",p:1,h:1.5,title:"Market making against a counterparty, three sessions",d:"A friend, or a Claude chat told to act as a customer who trades against your quotes and reveals information in stages. Thirty minutes each."},
 {id:"t11",t:"trade",p:1,h:2,due:"2027-01-25",lead:14,title:"Pricing a live game",d:"The ISTC Trading League makes markets on a simulated live sports match. Practise ten scenarios: price 'team A wins' as the score and the clock change, and say how your quote should move after each event.",l:[["ISTC",L.istc]]},
 {id:"t12",t:"trade",p:1,h:1,due:"2027-01-16",lead:8,title:"Read the Quantile and ISTC formats",d:"Read both rule sets as soon as they are published and work through any sample questions.",l:[["Quantile",L.qtl],["ISTC",L.istc]]},
-{id:"t13",t:"trade",p:2,h:1.5,title:"Figgie, ten more rounds",d:"This time with one goal: never hold a position you cannot explain.",l:[["Figgie",L.fig]]},
 {id:"t15",t:"trade",p:1,h:1.5,title:"Eighty in eight, sittings 4 to 6",d:"Three more sittings on different days. Aim to beat your best from the first three, with fewer wrong answers rather than more attempts.",l:[["TraderMath",L.tm]]},
-{id:"t16",t:"trade",p:1,h:1.5,title:"Market making, sessions 4 to 6",d:"Same format as before, against a friend or a Claude chat playing the customer, but harder products: the maximum of three dice, the number of aces in a five-card hand, the product of two dice. After each session, write down one quote you would change."},
 {id:"t17",t:"trade",p:1,h:1.5,title:"Betting games under time pressure",d:"Fifteen quick games: 'I roll a die, you can pay X to play, would you?', 'how much would you pay for this coin game?', 'when should you stop?'. Two minutes each, out loud, then check the expected value."},
+{id:"t16",t:"trade",p:1,h:1.5,title:"Market making, sessions 4 to 6",d:"Same format as before, against a friend or a Claude chat playing the customer, but harder products: the maximum of three dice, the number of aces in a five-card hand, the product of two dice. After each session, write down one quote you would change."},
 {id:"t18",t:"trade",p:1,h:1.5,title:"Mock trader interview 1",d:"Ask a Claude chat to run a 45-minute trader interview: five minutes of mental math, a market-making game, two probability questions and one estimation question. Ask for blunt feedback at the end and log it."},
+{id:"t22",t:"trade",p:1,h:1,title:"Number sequences, two more sets",d:"Two more sets at Optiver pace, about a minute each, with -1 for a wrong answer. Skip any you cannot see in 30 seconds."},
+{id:"t21",t:"trade",p:1,h:1.5,title:"Mock trader interview 2",d:"The same format as the first, with new questions. Compare the feedback with the first one: did the same weakness come up?"},
+{id:"t14",t:"trade",p:1,h:1,title:"Your market-making checklist",d:"One page in your own words: how you set fair value, how wide you quote and why, what you do after you get hit. You will reread this before every trading interview."},
+{id:"t13",t:"trade",p:2,h:1.5,title:"Figgie, ten more rounds",d:"This time with one goal: never hold a position you cannot explain.",l:[["Figgie",L.fig]]},
 {id:"t19",t:"trade",p:2,h:2,title:"Options in two hours",d:"Calls, puts, payoff diagrams, put-call parity, and why an option is worth more when volatility rises. Enough to answer a basic options question in a trader interview; the full Green Book chapter 6 waits for spring."},
 {id:"t20",t:"trade",p:2,h:1.5,title:"Figgie with a strategy log",d:"Ten rounds. Before each, write the plan; after each, one line on what the other bots did and what you would do differently."},
-{id:"t21",t:"trade",p:1,h:1.5,title:"Mock trader interview 2",d:"The same format as the first, with new questions. Compare the feedback with the first one: did the same weakness come up?"},
-{id:"t22",t:"trade",p:2,h:1,title:"Number sequences, two more sets",d:"Pattern-spotting sets on a timer, of the kind used in online assessments."},
-{id:"t14",t:"trade",p:1,h:1,title:"Your market-making checklist",d:"One page in your own words: how you set fair value, how wide you quote and why, what you do after you get hit. You will reread this before every trading interview."},
 {id:"h01",t:"hw",p:1,h:1.5,due:"2026-12-01",lead:10,title:"RTOS: agree what finished means",d:"Message the Abhyuday lead before you write any code. Which board and sensors, which tasks the flight computer must run, who owns the flight logic, what you hand over, and by when. Write the answers in the team repo. The drills below assume FreeRTOS on the STM32H743; change them if the answers differ."},
 {id:"h02",t:"hw",p:1,h:3,title:"RTOS 1: tasks, scheduling, memory",d:"Shawn Hymel's Introduction to RTOS, parts 1 to 4, on your ESP32. Do each challenge yourself before you watch his solution.",l:[["Intro to RTOS, part 1",L.rtos],["FreeRTOS kernel book",L.frbook]]},
 {id:"h03",t:"hw",p:1,h:3,title:"RTOS 2: queues, mutexes, semaphores",d:"Parts 5 to 7. Build the producer and consumer exercise with a queue, then break it on purpose with a shared variable and fix it with a mutex.",l:[["Intro to RTOS, part 1",L.rtos]]},
@@ -569,7 +579,7 @@ var Q=[
 var A=[
 {id:"a1",due:"2026-11-12",gone:"2026-11-22",title:"Register for the Shaastra Quantathon",d:"Free and individual. A listings site shows registration closing on 12 Nov, so check the Unstop page today. Last year: two online prelims of 40 multiple-choice questions in 60 minutes on logic, probability and puzzles; finals on campus during Shaastra.",l:[["Shaastra on Unstop",L.sha]]},
 {id:"a2",due:"2026-11-19",gone:"2026-11-20",title:"Finish end-sems",d:"Nothing on this page matters before the last paper."},
-{id:"a3",due:"2026-11-22",gone:"2026-12-05",title:"Decide: free route or a paid contest course",d:"The DSA track is written for the free route (NeetCode, USACO Guide, CSES). If you buy a course, its lessons replace the USACO Guide drills; the practice drills stay."},
+{id:"a3",due:"2026-11-22",gone:"2026-12-01",title:"Decide: free route or a paid contest course",d:"The DSA track is written for the free route (NeetCode, USACO Guide, CSES). If you buy a course, its lessons replace the USACO Guide drills; the practice drills stay."},
 {id:"a4",due:"2026-11-25",gone:"2026-12-10",title:"Find out when the next semester starts",d:"Then set the arc's end date in the Chamber tab. Everything reschedules around it."},
 {id:"a5",due:"2026-11-28",gone:"2026-11-29",title:"Register for the Shaastra Programming Contest",d:"Listings disagree: one says registration closed on 11 Nov, another says 28 Nov. Check Unstop today. Online prelims on CodeChef; a first benchmark for the DSA track.",l:[["Contest page",L.spc]]},
 {id:"a6",due:"2026-11-30",gone:"2027-01-18",title:"Register for ISTC 2027",d:"Trading League and Pokerbots. Registrations are open and no closing date is shown, so do it now.",l:[["ISTC",L.istc]]},
@@ -578,6 +588,7 @@ var A=[
 {id:"a9",from:"2026-12-01",due:"2027-01-10",gone:"2027-01-31",title:"Check IICPC Codefest 2027 dates and register",d:"Not announced yet. Last year registration closed on 15 Jan and prelims were on 31 Jan.",l:[["Codefest",L.cfest]]},
 {id:"a10",from:"2027-01-04",due:"2027-01-31",gone:"2027-03-05",title:"Watch for IMC Launchpad India applications",d:"Not announced yet. Last year's listing closed around 1 March. Apply the day it opens.",l:[["IMC Launchpad",L.imc]]},
 {id:"a11",from:"2026-11-25",due:"2026-12-08",gone:"2026-12-11",title:"Shaastra: Embedded Programming Challenge, Verilog Verse",d:"A listings site shows registration closing on 8 Dec for the Embedded Programming Challenge and 10 Dec for Verilog Verse. The embedded one fits your RTOS work; Verilog Verse is only for a look at the format this year. Check both on Unstop.",l:[["Shaastra on Unstop",L.sha]]},
+{id:"a13",from:"2026-12-05",due:"2026-12-07",gone:"2026-12-20",title:"Tell the plan your AlgoZenith class days",d:"Chamber tab, AlgoZenith class days: tap the weekdays your cohort has class. Each class day gives 2 of the 3 DSA hours to the class and its homework, so the queue stays honest."},
 {id:"a12",from:"2026-11-25",due:"2026-12-05",gone:"2026-12-20",title:"Chip competition: find a team or skip it",d:"Jane Street's chip design competition closes on 18 Jan and is too big to do alone on 90 minutes a day. Ask two people from Abhyuday electronics or your Verilog lab. No team by 5 Dec means you skip it. The flight computer comes first either way.",l:[["Competition post",L.jsasic]]}
 ];
 
@@ -591,7 +602,7 @@ var EVENTS=[
 {id:"e7",sort:"2027-03-17",pri:"low",conf:"exp",name:"WorldQuant IQC",org:"WorldQuant BRAIN",when:"Expected: Stage 1 from mid-March to mid-May (2026: 17 Mar to 18 May).",tests:"Building alphas on the BRAIN platform, alone or in a team of up to four from one university. Research-flavoured.",act:"Optional. Enter if the semester allows.",url:L.iqc},
 {id:"e8",sort:"2027-04-14",pri:"high",conf:"exp",name:"IMC Prosperity 5",org:"IMC Trading",when:"Expected mid-April for about 16 days (2026 started on 14 Apr).",tests:"Python trading bots plus manual trading rounds: market making, options, risk.",act:"Your market-making simulator is the warm-up for this.",url:L.pros},
 {id:"e9",sort:"2027-04-15",pri:"top",conf:"exp",name:"Optiver FutureFocus India, Trading and Research",org:"Optiver, Mumbai",when:"Expected: applications close around mid-April (2026: 17 Apr). Five-day program in Mumbai in June.",tests:"For students two years from graduating, at Indian universities. Selection includes an online assessment. Strong performance can lead to an internship offer. Two streams, Trading and Research or Technology (software and FPGA), and you can apply to only one.",act:"Mental math is the gate here. Watch the programs page from February.",url:L.opt},
-{id:"e10",sort:"2027-07-01",pri:"top",conf:"exp",name:"IIT Madras internship season",org:"Placement and Internship Cell",when:"This year's cycle: portal registration 12 June, tests from the first week of July, Day 1.1 on 22 July. Expect the same pattern in 2027.",tests:"The main event. Up to five resumes, proof for every line, one offer per student. Quant firms test probability, mental math and, at many firms, coding.",act:"Confirm the 2027 dates with the cell in May.",url:L.iitm},
+{id:"e10",sort:"2027-07-01",pri:"top",conf:"exp",name:"IIT Madras internship season",org:"Placement and Internship Cell",when:"This year's cycle: portal registration 12 June, tests from the first week of July, Day 1.1 on 22 July. Expect the same pattern in 2027.",tests:"The main event. Up to five resumes, proof for every line, one offer per student. Almost every quant firm tests fast probability and contest-style coding; trading firms add sequences and mental math. See What the tests ask, below.",act:"Confirm the 2027 dates with the cell in May.",url:L.iitm},
 {id:"e11",sort:"2027-08-15",pri:"low",conf:"exp",name:"IICPC Quantfest",org:"IICPC",when:"Expected August to October (the 2026 finale ended on 20 Oct).",tests:"Probability and quant coding.",act:"Falls after Day 1. Optional.",url:"https://iicpc.com/"},
 {id:"e12",sort:"2026-12-10",pri:"med",conf:"part",name:"Shaastra Verilog Verse",org:"IIT Madras, Shaastra 2027",when:"A listings site shows registration closing on 10 Dec. Format and dates not yet confirmed on the official page.",tests:"A Verilog contest on your own campus, prize pool listed at 50,000 rupees. The Embedded Programming Challenge (register by 8 Dec) sits next to it.",act:"The Embedded Programming Challenge fits your RTOS work. Verilog Verse is optional this year, since RTOS comes before HDLBits.",url:L.sha},
 {id:"e13",sort:"2027-01-18",pri:"low",conf:"yes",name:"Jane Street chip design competition",org:"Jane Street with Tiny Tapeout",when:"Submissions close on 18 Jan 2027. Selected designs announced in early February.",tests:"Design an open-source, reprogrammable protocol emulator chip in Verilog: UART, SPI and I2C to start. Students and professionals, alone or in teams, with teams strongly recommended. About four designs get fabricated. No cash prize and no stated link to interviews.",act:"A reach. Only with a team of three, and only once the flight computer work is handed over.",url:L.jsasic},
@@ -617,8 +628,8 @@ var SIGIL=['<path d="M9 9v22M16 9v22M23 9v22M30 9v22M5 28L35 12"/>','<path d="M2
 var EVD={e1:"12 Nov",e2:"Nov",e3:"17 Jan",e4:"18 Jan",e5:"Late Jan",e6:"Feb",e7:"Mar",e8:"Apr",e9:"Apr",e10:"July",e11:"Aug on",e12:"10 Dec",e13:"18 Jan",e14:"May",e15:"May–Jun",e16:"July",e17:"Sep",e18:"Aug",e19:"Oct"};
 
 /* ---------- state ---------- */
-function blank(){return {v:2,ts:0,done:{},dtype:{},daily:{},logs:[],ev:{},keep:{},voice:"v",base:"full",start:DEF_START,end:DEF_END}}
-function norm(s){var b=blank();if(!s||typeof s!=="object")return b;for(var k in b){if(s[k]!==undefined&&s[k]!==null)b[k]=s[k]}if(!Array.isArray(b.logs))b.logs=[];if(!VOICE[b.voice])b.voice="v";if(b.base!=="max")b.base="full";
+function blank(){return {v:2,ts:0,done:{},dtype:{},daily:{},logs:[],ev:{},keep:{},az:{},azw:[],voice:"v",base:"full",start:DEF_START,end:DEF_END}}
+function norm(s){var b=blank();if(!s||typeof s!=="object")return b;for(var k in b){if(s[k]!==undefined&&s[k]!==null)b[k]=s[k]}if(!Array.isArray(b.logs))b.logs=[];if(!b.az||typeof b.az!=="object"||Array.isArray(b.az))b.az={};if(!Array.isArray(b.azw))b.azw=[];if(!VOICE[b.voice])b.voice="v";if(b.base!=="max")b.base="full";
   if(typeof b.start!=="string"||b.start<"2026-11-20"||b.start>"2026-12-15")b.start=DEF_START;
   if(typeof b.end!=="string"||b.end<addDays(b.start,21))b.end=DEF_END;return b}
 function pad(n){return n<10?"0"+n:""+n}
@@ -635,19 +646,23 @@ var tab="today";try{tab=localStorage.getItem(LS+".tab")||"today"}catch(e){}
 var EXTRA={dsa:0,prob:0,build:0,trade:0}, OPEN={};
 
 function dayType(d){if(d<S.start||d>S.end)return "off";if(S.dtype[d])return S.dtype[d];return parse(d).getDay()===0?"half":(S.base==="max"?"max":"full")}
-function hrs(h){return (Math.round(h*10)/10)+"h"}
+var AZH=2;
+function azDay(d){if(S.az[d]===1)return true;if(S.az[d]===0)return false;return S.azw.indexOf(parse(d).getDay())>=0}
+/* hours the DSA queue gets: an AlgoZenith class day spends 2 of them on the class and its homework */
+function bud(d,t){var b=BUD[dayType(d)][t]||0;if(t==="dsa"&&b>0&&azDay(d))b=Math.max(0,b-AZH);return b}
+function hrs(h){return (Math.round(h*100)/100)+"h"}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function sum(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i].h;return s}
 function xpOf(q){return Math.round(q.h*10)}
 
 /* ---------- the scheduler ---------- */
-function capacity(t,from){var c=0,d=from<S.start?S.start:from;for(;d<=S.end;d=addDays(d,1))c+=BUD[dayType(d)][t];return c}
+function capacity(t,from){var c=0,d=from<S.start?S.start:from;for(;d<=S.end;d=addDays(d,1))c+=bud(d,t);return c}
 function planTrack(t){
   var td=today(), after=td>S.end;
   var qs=Q.filter(function(q){return q.t===t});
   var und=qs.filter(function(q){return !S.done[q.id]});
   var doneToday=sum(qs.filter(function(q){return S.done[q.id]===td}));
-  var cap=Math.max(0,capacity(t,td)-Math.min(doneToday,BUD[dayType(td)][t]));
+  var cap=Math.max(0,capacity(t,td)-Math.min(doneToday,bud(td,t)));
   var core=und.filter(function(q){return q.p<=2});
   var H=sum(core), deferred={}, nDef=0, bonus={};
   if(!after&&H>cap){for(var i=core.length-1;i>=0&&H>cap;i--){var q=core[i];if(q.p===2&&!S.keep[q.id]){deferred[q.id]=1;nDef++;H-=q.h}}}
@@ -656,13 +671,13 @@ function planTrack(t){
   var act=und.filter(function(q){return q.p<=2&&!deferred[q.id]}).concat(und.filter(function(q){return bonus[q.id]}));
   var pin=act.filter(function(q){return q.due&&diff(td,q.due)<=(q.lead||10)});
   var active=pin.concat(act.filter(function(q){return pin.indexOf(q)<0}));
-  var fin=null, acc=-Math.min(doneToday,BUD[dayType(td)][t]);
-  if(H<=0)fin=td; else for(var d=td<S.start?S.start:td;d<=S.end;d=addDays(d,1)){acc+=BUD[dayType(d)][t];if(acc>=H){fin=d;break}}
+  var fin=null, acc=-Math.min(doneToday,bud(td,t));
+  if(H<=0)fin=td; else for(var d=td<S.start?S.start:td;d<=S.end;d=addDays(d,1)){acc+=bud(d,t);if(acc>=H){fin=d;break}}
   return {t:t,qs:qs,und:und,active:active,deferred:deferred,nDef:nDef,bonus:bonus,cap:cap,H:H,over:over,fin:fin,coreLeft:core.length-nDef,
     doneCore:sum(qs.filter(function(q){return q.p<=2&&S.done[q.id]})),totalH:sum(qs.filter(function(q){return q.p<=2}))};
 }
 function todayList(P){
-  var td=today(), b=BUD[dayType(td)][P.t];
+  var td=today(), b=bud(td,P.t);
   var doneT=P.qs.filter(function(q){return S.done[q.id]===td});
   var used=sum(doneT), next=[], extra=EXTRA[P.t];
   for(var i=0;i<P.active.length;i++){var q=P.active[i];
@@ -672,7 +687,7 @@ function todayList(P){
 function totals(){
   var xp=0,core=0,n=0,c=0,k=0;
   Q.forEach(function(q){if(q.p<=2)core+=xpOf(q);if(S.done[q.id]){xp+=xpOf(q);n+=q.n||0;c+=q.c||0;k+=q.k||0}});
-  for(var d in S.daily){var o=S.daily[d];if(o){if(o.z)xp+=5;if(o.r)xp+=5;if(o.e)xp+=5}}
+  for(var d in S.daily){var o=S.daily[d];if(o){if(o.z)xp+=5;if(o.r)xp+=5;if(o.e)xp+=5;if(o.a)xp+=5}}
   var fi=0,at=0,nextAt=null,nextName=null;
   for(var i=0;i<FORMS.length;i++){if(xp>=FORMS[i][1]*core){fi=i;at=Math.ceil(FORMS[i][1]*core);if(FORMS[i+1]){nextAt=Math.ceil(FORMS[i+1][1]*core);nextName=FORMS[i+1][0]}else{nextAt=null;nextName=null}}}
   return {xp:xp,core:core,fi:fi,form:FORMS[fi][0],at:at,nextAt:nextAt,nextName:nextName,n:n,c:c,k:k};
@@ -682,14 +697,14 @@ function instinct(){
   for(var i=0;i<INSTINCT_AT.length;i++)if(best>=INSTINCT_AT[i])lvl=i+1;
   return {best:best,lvl:lvl,name:INSTINCT[lvl],next:lvl<3?INSTINCT_AT[lvl]:null,nextName:lvl<3?INSTINCT[lvl+1]:null};
 }
-function activeDays(){var m={};for(var id in S.done)m[S.done[id]]=1;for(var d in S.daily){var o=S.daily[d];if(o&&(o.z||o.r||o.e))m[d]=1}return m}
+function activeDays(){var m={};for(var id in S.done)m[S.done[id]]=1;for(var d in S.daily){var o=S.daily[d];if(o&&(o.z||o.r||o.e||o.a))m[d]=1}return m}
 function trainedDays(){var m=activeDays(),n=0;for(var d in m)if(d>=S.start)n++;return n}
 function missedYesterday(){var td=today(),y=addDays(td,-1);if(y<S.start||td>S.end)return false;var k=dayType(y);if(k==="rest"||k==="off")return false;return !activeDays()[y]}
 function weekCount(){return Math.max(1,Math.ceil((diff(S.start,S.end)+1)/7))}
 function weekOf(d){return Math.max(0,Math.floor(diff(S.start,d)/7))}
 function weekStats(i){
   var a=addDays(S.start,7*i),b=addDays(a,6);if(b>S.end)b=S.end;var plan=0;
-  for(var d=a;d<=b;d=addDays(d,1)){var k=BUD[dayType(d)];ORDER.forEach(function(t){plan+=k[t]||0})}
+  for(var d=a;d<=b;d=addDays(d,1)){ORDER.forEach(function(t){plan+=bud(d,t)})}
   var hp=Math.round(plan*0.75*2)/2,dmg=0;
   Q.forEach(function(q){var x=S.done[q.id];if(x&&x>=a&&x<=b)dmg+=q.h});
   var r=RIVALS[Math.min(i,RIVALS.length-1)];
@@ -778,9 +793,10 @@ function instinctLine(){
 function sheetHtml(plans,withDailies){
   var td=today(),k=dayType(td),b="",more=false,hours=0;
   plans.forEach(function(P){
-    var T=todayList(P);if(!(T.b>0||T.doneT.length||td>S.end))return;
+    var T=todayList(P);if(!(T.b>0||T.doneT.length||td>S.end||(P.t==="dsa"&&BUD[k].dsa>0)))return;
     var rows=T.doneT.concat(T.next);if(T.more)more=true;hours+=T.b;
     b+='<div class="grp" data-t="'+P.t+'"><span class="gchip"><span>'+esc(TRACKS[P.t].name)+'</span></span><span class="gsub">'+(T.b?hrs(T.b)+" block · "+TRACKS[P.t].when:"")+"</span>"+paceTag(P)+"</div>";
+    if(P.t==="dsa"&&td<=S.end)b+=azBits(td,0);
     if(!rows.length)b+='<p class="txt muted">'+(P.active.length?"Nothing scheduled here today.":"Everything in this track is done.")+"</p>";
     rows.forEach(function(q){b+=questHtml(q)});
   });
@@ -795,14 +811,19 @@ function trialHtml(){
     '<p class="txt">Once a week, under a clock: best Zetamac of three, eight probability problems in 40 minutes, one virtual contest. These numbers are the truth; ticks only say you showed up.</p>'+
     '<form class="form" data-form="trial"><label class="field">Zetamac best<input id="tr-z" type="number" inputmode="numeric" min="0" max="200"></label><label class="field">Probability /8<input id="tr-p" type="number" inputmode="numeric" min="0" max="8"></label><label class="field">Contest solved<input id="tr-s" type="number" inputmode="numeric" min="0" max="12"></label><label class="field">Which contest<input id="tr-c" type="text" maxlength="40" placeholder="Div 3 #990"></label><button class="btn" type="submit">Log it</button></form>',"trial");
 }
+function azBits(d,mini){
+  var on=azDay(d),o=S.daily[d]||{};if(BUD[dayType(d)].dsa<=0)return "";
+  if(mini)return '<div class="gminis az"><button class="gmini" data-act="azday" aria-pressed="'+on+'">AZ class today</button>'+(on?'<button class="gmini" data-act="daily" data-id="a" aria-pressed="'+!!o.a+'">Class + homework done</button>':"")+"</div>";
+  return '<div class="dailies az"><button class="dbtn" data-act="azday" aria-pressed="'+on+'"><b>AlgoZenith class today</b><span>'+(on?"2h of the DSA block go to the class":"Tap if you have one")+"</span></button>"+(on?'<button class="dbtn" data-act="daily" data-id="a" aria-pressed="'+!!o.a+'"><b>Class and homework</b><span>Done · +5 ki</span></button>':"")+"</div>";
+}
 function glanceHtml(plans){
   var td=today(),b="",tot=0,doneN=0,allN=0;
   var urgent=A.filter(function(a){return (!S.done[a.id]||S.done[a.id]===td)&&(!a.from||a.from<=td)&&td<=a.gone&&diff(td,a.due)<=2});
   if(urgent.length){b+='<div class="gt" data-t="admin"><b>Deadlines</b></div>';urgent.forEach(function(a){var done=!!S.done[a.id];allN++;if(done)doneN++;
     b+=rowHtml({id:a.id,t:"admin",title:a.title,done:done,meta:'<span class="gh">'+dueLabel(diff(td,a.due),a.due)+"</span>",body:"<p>"+esc(a.d)+"</p>"+linksHtml(a.l),glance:1})})}
   plans.forEach(function(P){
-    var T=todayList(P);if(!(T.b>0||T.doneT.length))return;var rows=T.doneT.concat(T.next);if(!rows.length)return;tot+=T.b;
-    b+='<div class="gt" data-t="'+P.t+'"><b>'+esc(TRACKS[P.t].name)+"</b><span>"+(T.b?hrs(T.b):"")+"</span></div>";
+    var T=todayList(P),az=P.t==="dsa"&&BUD[dayType(td)].dsa>0;if(!(T.b>0||T.doneT.length||az))return;var rows=T.doneT.concat(T.next);if(!rows.length&&!az)return;tot+=T.b+(az&&azDay(td)?AZH:0);
+    var shown=T.b+(az&&azDay(td)?AZH:0);b+='<div class="gt" data-t="'+P.t+'"><b>'+esc(TRACKS[P.t].name)+"</b><span>"+(shown?hrs(shown):"")+"</span></div>";if(P.t==="dsa")b+=azBits(td,1);
     rows.forEach(function(q){var done=!!S.done[q.id];allN++;if(done)doneN++;
       b+=rowHtml({id:q.id,t:q.t,title:q.title,done:done,meta:'<span class="gh">'+hrs(q.h)+"</span>",body:"<p>"+esc(q.d)+"</p>"+linksHtml(q.l),glance:1})});
   });
@@ -815,10 +836,10 @@ function tomorrowHtml(plans){
   if(k==="rest"||k==="off")return panel("","Tomorrow","Senzu day · rest",'<p class="txt muted">Nothing scheduled. Recover.</p>',"tmrw");
   plans.forEach(function(P){
     var T=todayList(P),skip={};T.next.forEach(function(q){skip[q.id]=1});
-    var bud=BUD[k][P.t]||0,used=0,list=[];if(!bud)return;
-    P.active.forEach(function(q){if(skip[q.id]||used>=bud)return;list.push(q);used+=q.h});
-    if(!list.length)return;tot+=bud;
-    b+='<div class="gt" data-t="'+P.t+'"><b>'+esc(TRACKS[P.t].name)+"</b><span>"+hrs(bud)+'</span></div><ul class="tl">'+list.map(function(q){return '<li data-t="'+q.t+'">'+esc(q.title)+"</li>"}).join("")+"</ul>";
+    var bh=bud(tm,P.t),used=0,list=[],azt=P.t==="dsa"&&BUD[k].dsa>0&&azDay(tm);if(!bh&&!azt)return;
+    P.active.forEach(function(q){if(skip[q.id]||used>=bh)return;list.push(q);used+=q.h});
+    if(!list.length&&!azt)return;tot+=bh+(azt?AZH:0);
+    b+='<div class="gt" data-t="'+P.t+'"><b>'+esc(TRACKS[P.t].name)+"</b><span>"+hrs(bh+(azt?AZH:0))+'</span></div><ul class="tl">'+(azt?'<li data-t="dsa">AlgoZenith class and homework</li>':"")+list.map(function(q){return '<li data-t="'+q.t+'">'+esc(q.title)+"</li>"}).join("")+"</ul>";
   });
   return panel("","Tomorrow",nice(tm)+" · "+(TLAB[k]||"")+" · if you finish today's list",b||'<p class="txt muted">Nothing left to deal.</p>',"tmrw");
 }
@@ -845,7 +866,9 @@ function viewPlan(){
   function step(label,key,val){return '<div class="step">'+label+'<div class="stepc"><button data-act="step" data-id="'+key+':-1" aria-label="'+label+': one day earlier">−</button><b>'+shortd(val)+'</b><button data-act="step" data-id="'+key+':1" aria-label="'+label+': one day later">+</button></div></div>'}
   h+=panel("","Hyperbolic Time Chamber","Next two weeks · tap a day to change its load",
     '<div class="calh">'+head+'</div><div class="cal">'+cal+'</div><p class="txt muted">Half power is 4 hours, a warm-up is 2. Mark trips home as senzu days (rest) now and the plan rebalances today.</p>'+
-    '<div class="glab">Plain days are</div><div class="voices">'+[["full","Full power","8.5h: DSA 3, probability 2.5"],["max","Max power","10h, quant-heavy: probability 3.5, trading 1, DSA 3"]].map(function(o){return '<button class="dbtn" data-act="base" data-id="'+o[0]+'" aria-pressed="'+(S.base===o[0])+'"><b>'+o[1]+"</b><span>"+o[2]+"</span></button>"}).join("")+"</div>"+
+    '<div class="glab">Plain days are</div><div class="voices">'+[["full","Full power","8.5h: DSA 3, probability 2.5, hardware 1.5"],["max","Max power","10h, quant-heavy: probability 3.5, trading 1, DSA 3"]].map(function(o){return '<button class="dbtn" data-act="base" data-id="'+o[0]+'" aria-pressed="'+(S.base===o[0])+'"><b>'+o[1]+"</b><span>"+o[2]+"</span></button>"}).join("")+"</div>"+
+    '<div class="glab">AlgoZenith class days</div><div class="gminis wk">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(w,i){var g=(i+1)%7;return '<button class="gmini" data-act="azw" data-id="'+g+'" aria-pressed="'+(S.azw.indexOf(g)>=0)+'">'+w+"</button>"}).join("")+"</div>"+
+    '<p class="txt muted">On a class day, 2 of the 3 DSA hours go to the class and its homework, and the queue slows to match. Change a single day from Today. If the homework covered a drill\'s topic, do that drill\'s problems you have not solved and tick it.</p>'+
     '<div class="steps">'+step("Chamber opens","start",S.start)+step("Chamber closes","end",S.end)+"</div>");
   ORDER.forEach(function(t){
     var P=planTrack(t),pct=P.totalH?Math.min(100,Math.round(100*P.doneCore/P.totalH)):0,b="";
@@ -870,7 +893,22 @@ function viewEvents(){
       '<div class="evf"><select id="ev-'+e.id+'" data-act="ev" data-id="'+e.id+'" aria-label="My status for '+esc(e.name)+'">'+[["todo","Not yet"],["reg","Registered"],["done","Done"],["skip","Skipping"]].map(function(o){return '<option value="'+o[0]+'"'+(st===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+'</select><a href="'+e.url+'" target="_blank" rel="noopener">Official page</a></div></div>':"")+"</div>";
   });
   b+='<div class="ev"><div class="evm"><h3>Not for you</h3><p class="txt muted">Jane Street\'s first-year program. The US and European campus trading competitions. Tower\'s Limestone Data Challenge (IIT Bombay and MIT only). Inter IIT Tech Meet this December. D. E. Shaw\'s fellowships, which are for students in the US. The HK, Australia and India quant hackathon, which ended on 4 Nov. Finance theory courses and certificates.</p></div></div>';
-  return panel("","Tournament of Power","Real events · checked 11 Nov 2026",b)+firmsHtml();
+  return panel("","Tournament of Power","Real events · checked 11 Nov 2026",b)+testsHtml()+firmsHtml();
+}
+function testsHtml(){
+  function f(name,test,train){return '<div class="ev"><div class="evm"><h3>'+esc(name)+'</h3><p class="do">'+esc(test)+'</p><p class="txt muted">Trained by: '+esc(train)+"</p></div></div>"}
+  return panel("","What the tests ask","Intern tests at Indian campuses, from students' reports · checked 5 Dec 2026",
+    '<p class="txt">Three things show up almost everywhere: fast probability, often with marks taken off for wrong answers; contest-style coding, even for quant roles; and how clearly you talk through a puzzle while using the interviewer\'s hints. The winter queues are ordered around these.</p>'+
+    f("Optiver, trading","Two tests with +1 and -1 marking: 26 number sequences in 25 minutes, and 30 probability questions at 90 seconds each. Then a group trading game and a round on betting strategies with dice, cards and coins.","sequence sets, speed sprints, Zetamac, eighty in eight, betting games")+
+    f("Graviton, quant","One hour on campus, pen and paper: 3 or 4 proof-style problems in probability, combinatorics and game theory, often modified Brainstellar problems, with full written solutions. The separate software paper has 3 hard coding problems (DP, graphs, greedy, number theory) plus OOP, pipelining and flip-flops.","Blitzstein, Green Book chapter 2, written papers, DP and number theory drills; your EE courses for the flip-flops")+
+    f("Tower Research","Software: 2 hours, 20 multiple-choice questions on CS fundamentals and 3 coding problems around Codeforces 2000 to 2200. Quant: 2 very hard coding problems and 14 or 15 probability questions, then a group discussion on betting that turned to the Kelly criterion.","virtual contests and upsolving, Kelly drill, speed sprints")+
+    f("NK Securities","90 to 120 minutes: 2 moderate-to-hard coding problems (binary search, bitmask DP) and about 15 maths puzzles, some on C++. Interview: probability puzzles, graphs, C++ (OOP, const, static). Shortlists favoured a CGPA above 9.3.","binary search drills, bitmask DP (spring), C++ the way quant firms ask it")+
+    f("Quadeye","9 puzzle and maths questions in 45 minutes on combinatorics and logic. Interviews mix DSA with Brainstellar-style puzzles.","Brainstellar sets, Green Book chapter 2, NeetCode")+
+    f("IMC, trading","90 minutes of memory and reaction-time games, then 90 minutes on HackerRank: probability puzzles, pattern recognition and one coding problem. Then a group discussion, a market-making game and estimation questions. CGPA cut-off 8.","market-making sessions, estimation, sequences")+
+    f("Jane Street","One hour, two multi-part problems: one on game theory and expected value, one on data analysis. Then a group discussion on order books and a round simulating a betting strategy in Python.","the market-making simulator in Build, expected value drills")+
+    f("Da Vinci and DRW","Speed tests of arithmetic and logic where accuracy matters most, then group rounds: estimation, fast dice probability, and a card game solved by DP that eliminated many candidates.","Zetamac, eighty in eight, Green Book 5.3 on optimal stopping")+
+    f("D. E. Shaw","Reports are mostly for software: about 3 coding problems in 80 minutes on HackerRank. One 2024 off-campus test had 10 CS-fundamentals and 10 probability and aptitude questions, 20 minutes each.","NeetCode, contests, speed sprints")+
+    '<p class="txt muted">Sources: IIT Delhi students\' placement Blue Book, Glassdoor reports for Graviton, a 2024 D. E. Shaw report on LeetCode Discuss. Formats change from year to year; ask your seniors what last July looked like.</p>');
 }
 function firmsHtml(){
   function f(name,url,doors,test){return '<div class="ev"><div class="evm"><h3>'+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+esc(name)+"</a>":esc(name))+'</h3><p class="do">'+esc(doors)+"</p>"+(test?'<p class="txt muted">'+esc(test)+"</p>":"")+"</div></div>"}
@@ -1046,11 +1084,11 @@ function save(){S.ts=Date.now();cache();if(user){setSync("saving");clearTimeout(
 function queue(fn){busy=busy.then(fn).catch(function(e){syncErr=(e&&(e.message||e.code||e.hint))?String(e.message||e.code)+(e.code&&e.message?" ("+e.code+")":""):"No connection";syncState="";setSync("error")});return busy}
 function merge(r,l){
   var o=norm(JSON.parse(JSON.stringify(r)));
-  ["done","dtype","ev","keep"].forEach(function(k){o[k]=Object.assign({},r[k]||{},l[k]||{})});
+  ["done","dtype","ev","keep","az"].forEach(function(k){o[k]=Object.assign({},r[k]||{},l[k]||{})});
   o.daily=JSON.parse(JSON.stringify(r.daily||{}));for(var d in (l.daily||{}))o.daily[d]=Object.assign({},o.daily[d]||{},l.daily[d]);
   var keys={};o.logs=[];(r.logs||[]).concat(l.logs||[]).forEach(function(g){var k=JSON.stringify(g);if(!keys[k]){keys[k]=1;o.logs.push(g)}});
   o.logs.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
-  ["voice","base","start","end"].forEach(function(k){o[k]=l[k]});
+  ["voice","base","start","end","azw"].forEach(function(k){o[k]=l[k]});
   return o;
 }
 function remote(){return SB.from("arc_state").select("state").eq("user_id",user.id).maybeSingle().then(function(res){if(res.error)throw res.error;return res.data?res.data.state:null})}
@@ -1147,6 +1185,8 @@ document.addEventListener("click",function(ev){
   else if(act==="more"){ORDER.forEach(function(t){EXTRA[t]++});render()}
   else if(act==="voice"){S.voice=id;save()}
   else if(act==="base"){S.base=id;save()}
+  else if(act==="azday"){S.az[td]=azDay(td)?0:1;save()}
+  else if(act==="azw"){var wd=+id,ix=S.azw.indexOf(wd);if(ix>=0)S.azw.splice(ix,1);else S.azw.push(wd);save()}
   else if(act==="open"){if(OPEN[id])delete OPEN[id];else OPEN[id]=1;render()}
   else if(act==="load"){var k0=dayType(td);S.dtype[td]=TYPES[(TYPES.indexOf(k0)+1)%TYPES.length];save()}
   else if(act==="step"){var pr=id.split(":"),nv=addDays(S[pr[0]],+pr[1]),ok=pr[0]==="start"?(nv>="2026-11-20"&&nv<=addDays(S.end,-21)):(nv>=addDays(S.start,21)&&nv<="2027-02-28");if(ok){S[pr[0]]=nv;save()}else toast("That is as far as it goes")}
