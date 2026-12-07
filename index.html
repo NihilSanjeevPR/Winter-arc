@@ -204,7 +204,7 @@ details.donebox>summary{cursor:pointer;min-height:44px;display:flex;align-items:
 .q.gq.done .qt{text-decoration:line-through;opacity:.6}
 .gminis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 2px}
 .gmini{min-height:40px;border:3px solid var(--ctl);background:var(--raise);color:var(--fg);font-family:var(--hud);font-weight:700;font-style:italic;font-size:14px;text-transform:uppercase}
-.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
+.gminis.one{grid-template-columns:minmax(0,1fr)}.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
 .gmini[aria-pressed="true"]{background:var(--yellow);color:var(--onb);border-color:var(--ink)}
 .tl{list-style:none;margin:2px 0 0;padding:0}
 .tl li{position:relative;padding:5px 0 5px 18px;font-size:14.5px;line-height:1.35;color:var(--fg)}
@@ -448,15 +448,15 @@ var Q=[
 {id:"d45",t:"dsa",p:3,h:4,title:"Bonus: bitmask DP",d:"USACO Guide Gold 'Bitmask DP', then two problems. NK Securities' online test has asked bitmask DP. A spring topic unless you are well ahead.",l:[UG]},
 
 /* ---- PROBABILITY: finish Blitzstein, then Green Book and Mosteller, then test rehearsal ---- */
-{id:"p01",t:"prob",p:1,h:3.5,title:"Chapter 9, part 1 of 4",d:"Every exercise in Blitzstein chapter 9 (conditional expectation, Adam's and Eve's laws), in order. Check circled-s ones against the Stat 110 solutions; check the rest with a quick simulation or a separate Claude chat that only checks your working. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p01",t:"prob",p:1,h:3.5,title:"Chapter 9, part 1 of 4",d:"Every exercise in Blitzstein chapter 9 (conditional expectation, Adam's and Eve's laws), in order. Check circled-s ones against the Stat 110 solutions; check the rest with a quick simulation or a separate Claude chat that only checks your working. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p06",t:"prob",p:1,h:2.5,title:"Brainstellar Easy, first half",d:"No paper. Say the answer and the reasoning aloud before you check.",l:[["Brainstellar",L.bs]]},
-{id:"p40",t:"prob",p:1,h:3.5,title:"Chapter 9, part 2 of 4",d:"Carry on in order. Condition on the first step whenever you can. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
-{id:"p52",t:"prob",p:1,h:3.5,title:"Chapter 9, part 3 of 4",d:"Carry on in order. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p40",t:"prob",p:1,h:3.5,title:"Chapter 9, part 2 of 4",d:"Carry on in order. Condition on the first step whenever you can. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p52",t:"prob",p:1,h:3.5,title:"Chapter 9, part 3 of 4",d:"Carry on in order. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p07",t:"prob",p:1,h:2.5,title:"Brainstellar Easy, second half",d:"Finish the Easy set.",l:[["Brainstellar",L.bs]]},
-{id:"p53",t:"prob",p:1,h:3,title:"Chapter 9, part 4 of 4",d:"Finish the chapter, then re-solve the three you found hardest from a blank page. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
-{id:"p50",t:"prob",p:1,h:3.5,title:"Chapter 8, interview topics only",d:"About ten circled-s exercises on order statistics (the expected max or min of uniforms, P(max < x)), sums of uniforms (P(U1 + U2 < 1)), the Beta-Binomial story and Gamma as waiting time. Skip Jacobian-heavy problems. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
-{id:"p38",t:"prob",p:1,h:3.5,title:"Chapter 7, interview topics only",d:"About ten circled-s exercises: covariance of indicators (the variance of a count), two-variable expectations such as the expected distance between two uniforms, P(X < Y), and the multinomial. Skip bivariate normal detail. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
-{id:"p41",t:"prob",p:1,h:2,title:"Chapter 6, interview topics only",d:"About six circled-s exercises: means and variances of sums, symmetry, and finding the distribution of a sum with MGFs. Skip skewness and kurtosis. Cap each exercise at 25 minutes: if stuck, read the solution, log it in the error log, and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p53",t:"prob",p:1,h:3,title:"Chapter 9, part 4 of 4",d:"Finish the chapter, then re-solve the three you found hardest from a blank page. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p50",t:"prob",p:1,h:3.5,title:"Chapter 8, interview topics only",d:"About ten circled-s exercises on order statistics (the expected max or min of uniforms, P(max < x)), sums of uniforms (P(U1 + U2 < 1)), the Beta-Binomial story and Gamma as waiting time. Skip Jacobian-heavy problems. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p38",t:"prob",p:1,h:3.5,title:"Chapter 7, interview topics only",d:"About ten circled-s exercises: covariance of indicators (the variance of a count), two-variable expectations such as the expected distance between two uniforms, P(X < Y), and the multinomial. Skip bivariate normal detail. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
+{id:"p41",t:"prob",p:1,h:2,title:"Chapter 6, interview topics only",d:"About six circled-s exercises: means and variances of sums, symmetry, and finding the distribution of a sum with MGFs. Skip skewness and kurtosis. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p48",t:"prob",p:1,h:2.5,title:"Indicators and linearity, hard round",d:"Eight Blitzstein chapter 4 exercises that use indicator variables: expected number of fixed points, of runs, of distinct values, of matching pairs. This is the single most useful trick in trader interviews.",l:[["Stat 110",L.s110]]},
 {id:"p49",t:"prob",p:1,h:2.5,title:"Conditioning and Bayes, hard round",d:"Eight harder Blitzstein chapter 2 exercises: conditioning on the right event, Bayes with several hypotheses, and at least two where the obvious answer is wrong. Say the trap out loud before solving.",l:[["Stat 110",L.s110]]},
 {id:"p04",t:"prob",p:1,h:4,title:"Green Book 2.1 to 2.3",d:"Problem simplification, logic reasoning, thinking out of the box. "+GB},
@@ -480,10 +480,10 @@ var Q=[
 {id:"p56",t:"prob",p:1,h:1.5,title:"Written paper 1: Graviton format",d:"Four unseen problems in 60 minutes with pen and paper: one counting, one conditional probability, one expectation, one strategy or game. Write full solutions as proofs, every case covered, as Graviton's on-campus paper expects. Then mark yourself against the official solution line by line: would a grader accept each step?"},
 {id:"p19",t:"prob",p:2,h:3,title:"Brainstellar Medium, set 3",d:"Timed, three minutes each.",l:[["Brainstellar",L.bs]]},
 {id:"p58",t:"prob",p:1,h:1.5,due:"2027-01-16",lead:7,title:"Quantile and Quantathon rehearsal",d:"Forty multiple-choice questions on probability, logic and puzzles in 60 minutes, the format of the Shaastra Quantathon prelims. Do it in the week before Quantile's 17 Jan round so the clock feels normal.",l:[["Quantile",L.qtl]]},
-{id:"p44",t:"prob",p:1,h:3,title:"QuantGuide, firm-tagged set",d:"Twenty questions tagged to trading firms, three minutes each, no paper. Every miss goes in the error log.",l:[["QuantGuide",L.qg]]},
+{id:"p44",t:"prob",p:1,h:3,title:"QuantGuide, firm-tagged set",d:"Twenty questions tagged to trading firms, three minutes each, no paper. Mark every miss so you can redo it on the weekend.",l:[["QuantGuide",L.qg]]},
 {id:"p30",t:"prob",p:1,h:1.5,title:"Speed sprint 2: Optiver format",d:"Thirty new questions, same rules: 90 seconds each, +1 and -1. Beat sprint 1 by guessing less, not by rushing.",l:[["QuantGuide",L.qg],["PuzzledQuant",L.pq]]},
 {id:"p31",t:"prob",p:1,h:1.5,title:"Mock interview 1",d:"Five problems in 45 minutes, aloud, recorded on your phone. Listen back once: where did you go silent?"},
-{id:"p46",t:"prob",p:1,h:2,title:"Classics drill 3",d:"Every must-know classic, blind, ninety seconds each: Monty Hall, HH against HTH, gambler's ruin, noodle loops, birthday, hats, the 100 prisoners, the expected maximum of dice, the die reroll. Anything over time goes in the error log."},
+{id:"p46",t:"prob",p:1,h:2,title:"Classics drill 3",d:"Every must-know classic, blind, ninety seconds each: Monty Hall, HH against HTH, gambler's ruin, noodle loops, birthday, hats, the 100 prisoners, the expected maximum of dice, the die reroll. Redo anything you went over time on at the weekend."},
 {id:"p45",t:"prob",p:2,h:2.5,title:"PuzzledQuant, timed set",d:"Fifteen questions on a timer. Say your reasoning aloud as if an interviewer were listening.",l:[["PuzzledQuant",L.pq]]},
 {id:"p33",t:"prob",p:1,h:1.5,title:"Mock interview 2",d:"With a friend if you can. They pick five problems and give hints only when you ask."},
 {id:"p27",t:"prob",p:2,h:3,title:"Mosteller 31 to 40",d:"Next ten."},
@@ -782,8 +782,8 @@ function deadlinesHtml(){
 function dailiesHtml(){
   var td=today(),o=S.daily[td]||{};
   function b(key,t,s){return '<button class="dbtn" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'"><b>'+t+"</b><span>"+s+"</span></button>"}
-  return '<div class="grp"><span class="gchip plain"><span>Gravity room, every day</span></span><span class="gsub">25 minutes · +5 ki each</span></div>'+
-    '<div class="dailies">'+b("z","Zetamac ×3","120 s, no paper")+b("r","Re-solve","Yesterday's hardest, from blank")+b("e","Error log","Three lines")+"</div>"+
+  return '<div class="grp"><span class="gchip plain"><span>Gravity room, every day</span></span><span class="gsub">10 minutes · +5 ki</span></div>'+
+    '<div class="dailies">'+b("z","Zetamac","1 warm-up, 3 scored, 2 on your weakest operation")+"</div>"+
     '<div class="zrow"><label for="z-score">Best Zetamac today</label><input id="z-score" type="number" inputmode="numeric" min="0" max="200" value="'+(o.zs||"")+'" data-act="zs"><a href="'+L.zeta+'" target="_blank" rel="noopener">Open Zetamac</a></div>'+instinctLine();
 }
 function instinctLine(){
@@ -828,7 +828,7 @@ function glanceHtml(plans){
       b+=rowHtml({id:q.id,t:q.t,title:q.title,done:done,meta:'<span class="gh">'+hrs(q.h)+"</span>",body:"<p>"+esc(q.d)+"</p>"+linksHtml(q.l),glance:1})});
   });
   var o=S.daily[td]||{};function m(key,t){return '<button class="gmini" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'">'+t+"</button>"}
-  b+='<div class="gt"><b>Gravity room</b><span>25 min</span></div><div class="gminis">'+m("z","Zetamac")+m("r","Re-solve")+m("e","Error log")+"</div>";
+  b+='<div class="gt"><b>Gravity room</b><span>10 min</span></div><div class="gminis one">'+m("z","Zetamac")+"</div>";
   return panel("","Today at a glance",(tot?hrs(tot)+" · ":"")+doneN+" of "+allN+" done · tap to tick, arrow for details",b,"glance");
 }
 function tomorrowHtml(plans){
