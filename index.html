@@ -1319,6 +1319,8 @@ document.addEventListener("submit",function(ev){
 });
 document.addEventListener("toggle",function(ev){var d=ev.target;if(d&&d.dataset&&d.dataset.d){if(d.open)OPEN[d.dataset.d]=1;else delete OPEN[d.dataset.d];if(d.dataset.d==="full"){try{localStorage.setItem(LS+".full",d.open?"1":"0")}catch(e){}if(d.open&&typeof sizeAura==="function"){}}}},true);
 
+/* one-off: Blitzstein chapter 9 finished on 9 Dec (told to the coach) */
+(function(){try{if(localStorage.getItem(LS+".mig9"))return;["p01","p40","p52","p53"].forEach(function(id){if(!S.done[id])S.done[id]="2026-12-09"});localStorage.setItem(LS+".mig9","1");S.ts=Date.now();cache()}catch(e){}})();
 sizeAura();render();
 window.addEventListener("resize",function(){sizeAura();drawAura(auraFrame)});
 if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",render)}
