@@ -851,13 +851,13 @@ function viewToday(){
   else if(inArc&&k==="rest"){pre=panel("","Today at a glance","Senzu day",'<p class="txt muted">Rest. Nothing to tick.</p>',"glance")+tomorrowHtml(plans)}
   h+='<section class="top"><div class="coach"><div class="sensei" aria-hidden="true" lang="ja">'+c.mark+'</div><div class="balloon"><span class="who">'+c.who+"</span>"+esc(c.msg)+(c.sub?"<small>"+esc(c.sub)+"</small>":"")+"</div></div>"+deadlinesHtml()+"</section>";
   if(inArc)h+=rivalHtml();
-  if(inArc&&k!=="rest"){h+=sheetHtml(plans,true)+trialHtml()}
+  if(inArc&&k!=="rest"){h+=sheetHtml(plans,true)}
   else if(td<S.start){
     h+=panel("","How the chamber works","",'<ul class="list"><li><b>Five tracks, each a queue.</b> Every day you are dealt the next drills from each one, sized to the hours you have.</li><li><b>Tick what you finish.</b> Every finished hour is ki, and an hour of damage to that week\'s opponent.</li><li><b>Ki raises your form,</b> from Base up to Ultra Ego. Speed on Zetamac unlocks Ultra Instinct.</li><li><b>Miss something and the plan moves.</b> It stays at the front tomorrow. Fall behind and flex drills shift to spring so the core still fits.</li><li><b>Senzu days are free.</b> Mark them in Chamber and nothing breaks.</li></ul>');
   }
   else if(td>S.end){h+=sheetHtml(plans,false)}
   if(pre){var op=false;try{op=localStorage.getItem(LS+".full")==="1"}catch(e){}
-    return pre+'<details class="full" data-d="full"'+(op?" open":"")+'><summary><span>Full view</span><small>Coach, opponent, all deadlines, drill details, scouter check</small></summary><div class="fullb">'+h+"</div></details>"}
+    return pre+'<details class="full" data-d="full"'+(op?" open":"")+'><summary><span>Full view</span><small>Coach, opponent, all deadlines, drill details</small></summary><div class="fullb">'+h+"</div></details>"}
   return h;
 }
 function viewPlan(){
