@@ -205,7 +205,7 @@ details.donebox>summary{cursor:pointer;min-height:44px;display:flex;align-items:
 .gminis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 2px}
 .gmini{min-height:40px;border:3px solid var(--ctl);background:var(--raise);color:var(--fg);font-family:var(--hud);font-weight:700;font-style:italic;font-size:14px;text-transform:uppercase}
 .tdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 2px}.tdbar .gmini{padding:0 14px;min-height:40px}.tdmsg{font-size:13px;opacity:.8;margin:6px 0 0}.tdmsg.bad{color:#ff8f8f;opacity:1}
-.gminis.one{grid-template-columns:minmax(0,1fr)}.gminis.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
+.gminis.one{grid-template-columns:minmax(0,1fr)}.cl{list-style:none;margin:0;padding:0}.cl li{padding:8px 0;border-top:1px solid var(--ctl);font-size:14px;line-height:1.4}.cl li:first-child{border-top:0}.cl li.hot b{color:var(--trade,#ffd166)}.cl a{margin-left:6px}.cl .muted{opacity:.7}.gminis.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
 .gmini[aria-pressed="true"]{background:var(--yellow);color:var(--onb);border-color:var(--ink)}
 .tl{list-style:none;margin:2px 0 0;padding:0}
 .tl li{position:relative;padding:5px 0 5px 18px;font-size:14.5px;line-height:1.35;color:var(--fg)}
@@ -768,7 +768,7 @@ function todayList(P){
 function totals(){
   var xp=0,core=0,n=0,c=0,k=0;
   Q.forEach(function(q){if(q.p===1)core+=xpOf(q);if(S.done[q.id]){xp+=xpOf(q);n+=q.n||0;c+=q.c||0;k+=q.k||0}});
-  for(var d in S.daily){var o=S.daily[d];if(o){if(o.z)xp+=5;if(o.q)xp+=5;if(o.r)xp+=5;if(o.e)xp+=5;if(o.a)xp+=5}}
+  for(var d in S.daily){var o=S.daily[d];if(o){if(o.z)xp+=5;if(o.q)xp+=5;if(o.c)xp+=5;if(o.u)xp+=5;if(o.r)xp+=5;if(o.e)xp+=5;if(o.a)xp+=5}}
   var fi=0,at=0,nextAt=null,nextName=null;
   for(var i=0;i<FORMS.length;i++){if(xp>=FORMS[i][1]*core){fi=i;at=Math.ceil(FORMS[i][1]*core);if(FORMS[i+1]){nextAt=Math.ceil(FORMS[i+1][1]*core);nextName=FORMS[i+1][0]}else{nextAt=null;nextName=null}}}
   return {xp:xp,core:core,fi:fi,form:FORMS[fi][0],at:at,nextAt:nextAt,nextName:nextName,n:n,c:c,k:k};
@@ -778,7 +778,7 @@ function instinct(){
   for(var i=0;i<INSTINCT_AT.length;i++)if(best>=INSTINCT_AT[i])lvl=i+1;
   return {best:best,lvl:lvl,name:INSTINCT[lvl],next:lvl<3?INSTINCT_AT[lvl]:null,nextName:lvl<3?INSTINCT[lvl+1]:null};
 }
-function activeDays(){var m={};for(var id in S.done)m[S.done[id]]=1;for(var d in S.daily){var o=S.daily[d];if(o&&(o.z||o.q||o.r||o.e||o.a))m[d]=1}return m}
+function activeDays(){var m={};for(var id in S.done)m[S.done[id]]=1;for(var d in S.daily){var o=S.daily[d];if(o&&(o.z||o.q||o.c||o.u||o.r||o.e||o.a))m[d]=1}return m}
 function trainedDays(){var m=activeDays(),n=0;for(var d in m)if(d>=S.start)n++;return n}
 function missedYesterday(){var td=today(),y=addDays(td,-1);if(y<S.start||td>S.end)return false;var k=dayType(y);if(k==="rest"||k==="off")return false;return !activeDays()[y]}
 function weekCount(){return Math.max(1,Math.ceil((diff(S.start,S.end)+1)/7))}
@@ -860,11 +860,61 @@ function deadlinesHtml(){
   });
   return '<details class="dl" data-d="dl"'+(OPEN.dl?" open":"")+'><summary><span class="dln'+(late?" hot":"")+'">'+list.length+'</span><span class="dlt">'+(first?esc(first.title):"All clear for now")+"<small>"+(first?dueLabel(diff(td,first.due),first.due)+(list.length>1?" · "+(list.length-1)+" more":""):"Nothing due soon")+'</small></span></summary><div class="dlb">'+rows+"</div></details>";
 }
+/* ---------- contests: a fixed list, LeetCode's fixed schedule, and Codeforces' live list when it loads ---------- */
+var CFU="https://codeforces.com/contests",LCU="https://leetcode.com/contest/";
+var CONTESTS=[
+ {n:"Codeforces: Good Bye 2026",at:"2026-12-29T14:35:00Z",len:"about 3h",u:CFU,cf:1},
+ {n:"Codeforces: Hello 2027",at:"2027-01-05T14:35:00Z",len:"3h",u:CFU,cf:1},
+ {n:"Codeforces Round (Div. 2)",at:"2027-01-07T14:35:00Z",len:"2h",u:CFU,cf:1},
+ {n:"IICPC CodeFest prelims",day:"2027-01-31",len:"3h",u:L.cfest}
+];
+var CF=null;try{CF=JSON.parse(localStorage.getItem(LS+".cf")||"null")}catch(e){}
+var cfTried=0;function cfFetch(){
+  if(cfTried)return;cfTried=1;if(CF&&Date.now()-CF.t<6*3600e3)return;if(typeof fetch!=="function")return;
+  try{fetch("https://codeforces.com/api/contest.list?gym=false").then(function(r){return r.json()}).then(function(j){
+    if(!j||j.status!=="OK")return;
+    var list=j.result.filter(function(c){return c.phase==="BEFORE"&&c.startTimeSeconds&&!/\(Div\. 1\)|Unrated/i.test(c.name)}).map(function(c){
+      var h=Math.round((c.durationSeconds||0)/900)/4;return {n:"Codeforces: "+c.name,ms:c.startTimeSeconds*1000,len:h?h+"h":"",u:"https://codeforces.com/contests/"+c.id,cf:1}});
+    CF={t:Date.now(),list:list};try{localStorage.setItem(LS+".cf",JSON.stringify(CF))}catch(e){}
+    render();
+  }).catch(function(){})}catch(e){}
+}
+function cDay(ms){return fmt(new Date(ms-4*3600e3))}
+function lcContests(from,to){
+  var out=[],wk=7*864e5,W=Date.UTC(2027,0,3,2,30),B=Date.UTC(2027,0,2,14,30),t;
+  for(t=W+Math.floor((from-W)/wk)*wk;t<=to;t+=wk)if(t>=from)out.push({n:"LeetCode Weekly "+(535+Math.round((t-W)/wk)),ms:t,len:"1h 30m",u:LCU});
+  for(t=B+Math.floor((from-B)/(2*wk))*2*wk;t<=to;t+=2*wk)if(t>=from)out.push({n:"LeetCode Biweekly "+(199+Math.round((t-B)/(2*wk))),ms:t,len:"1h 30m",u:LCU});
+  return out;
+}
+function allContests(days){
+  var now=Date.now(),from=now-3*3600e3,to=now+days*864e5,live=CF&&CF.list&&CF.list.length,out=[];
+  CONTESTS.forEach(function(c){if(c.cf&&live)return;var ms=c.at?Date.parse(c.at):parse(c.day).getTime();out.push({n:c.n,ms:ms,len:c.len,u:c.u,allday:!c.at})});
+  if(live)CF.list.forEach(function(c){out.push(c)});
+  out=out.concat(lcContests(from,to));
+  return out.filter(function(c){return c.ms>=from&&c.ms<=to}).sort(function(a,b){return a.ms-b.ms});
+}
+function contestsOn(d){return allContests(40).filter(function(c){return cDay(c.ms)===d})}
+function cTime(c){return c.allday?"time to be announced":new Date(c.ms).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}
+function cWhen(c){var td=today(),d=cDay(c.ms),k=diff(td,d);
+  return (k===0?(new Date(c.ms).getHours()>=17?"Tonight":"Today"):k===1?"Tomorrow":nice(d))+(c.allday?"":", "+cTime(c))}
+function needUpsolve(td){
+  for(var i=1;i<=2;i++){var d=addDays(td,-i),o=S.daily[d];if(o&&o.c){for(var j=i-1;j>=0;j--){var p=S.daily[addDays(td,-j)];if(p&&p.u)return false}return true}}
+  return false;
+}
+function cRow(c){var td=today(),hot=cDay(c.ms)===td;
+  return '<li class="cn'+(hot?" hot":"")+'"><b>'+esc(cWhen(c))+"</b> "+esc(c.n)+(c.len?' <span class="muted">· '+esc(c.len)+"</span>":"")+' <a href="'+c.u+'" target="_blank" rel="noopener">Open</a></li>'}
+function arenaHtml(){
+  var td=today(),wk=allContests(7).filter(function(c){return diff(td,cDay(c.ms))<=6});
+  var sub=wk.some(function(c){return cDay(c.ms)===td})?"Contest today: register before it starts":"One live contest a week, then upsolve within two days";
+  if(!wk.length){var nx=allContests(40)[0];return nx?panel("","Arena this week","Nothing this week",'<ul class="cl">'+cRow(nx)+"</ul>","arena"):""}
+  return panel("","Arena this week",sub,'<ul class="cl">'+wk.map(cRow).join("")+"</ul>","arena");
+}
 function dailiesHtml(){
   var td=today(),o=S.daily[td]||{};
   function b(key,t,s){return '<button class="dbtn" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'"><b>'+t+"</b><span>"+s+"</span></button>"}
-  return '<div class="grp"><span class="gchip plain"><span>Gravity room, every day</span></span><span class="gsub">15 minutes · +5 ki each</span></div>'+
-    '<div class="dailies">'+b("z","Zetamac","1 warm-up, 3 scored, 2 on your weakest operation")+b("q","Sequences","One QuantProf Sequences Pro run, 3 minutes")+"</div>"+
+  var ct=contestsOn(td),cx=(ct.length||o.c)?b("c","Contest",ct.length?esc(ct[0].n)+", "+esc(cTime(ct[0])):"Live or virtual"):"",ux=(needUpsolve(td)||o.u)?b("u","Upsolve","The first problem you missed, 30 minutes before the editorial"):"";
+  return '<div class="grp"><span class="gchip plain"><span>Every day</span></span><span class="gsub">+5 ki each</span></div>'+
+    '<div class="dailies">'+b("z","Zetamac","1 warm-up, 3 scored, 2 on your weakest operation")+b("q","Sequences","One QuantProf Sequences Pro run, 3 minutes")+cx+ux+"</div>"+
     '<div class="zrow"><label for="z-score">Best Zetamac today</label><input id="z-score" type="number" inputmode="numeric" min="0" max="200" value="'+(o.zs||"")+'" data-act="zs"><a href="'+L.zeta+'" target="_blank" rel="noopener">Open Zetamac</a><a href="https://quantprof.org/games" target="_blank" rel="noopener">Open QuantProf</a></div>'+instinctLine();
 }
 function instinctLine(){
@@ -909,7 +959,8 @@ function glanceHtml(plans){
       b+=rowHtml({id:q.id,t:q.t,title:q.title,done:done,meta:'<span class="gh">'+hrs(q.h)+"</span>",body:"<p>"+esc(q.d)+"</p>"+linksHtml(q.l),glance:1})});
   });
   var o=S.daily[td]||{};function m(key,t){return '<button class="gmini" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'">'+t+"</button>"}
-  b+='<div class="gt"><b>Gravity room</b><span>15 min</span></div><div class="gminis two">'+m("z","Zetamac")+m("q","Sequences")+"</div>";
+  var ct=contestsOn(td),mm=[m("z","Zetamac"),m("q","Sequences")];if(ct.length||o.c)mm.push(m("c","Contest"));if(needUpsolve(td)||o.u)mm.push(m("u","Upsolve"));
+  b+='<div class="gt"><b>Every day</b><span>'+(ct.length?"contest: "+esc(cTime(ct[0])):"15 min")+'</span></div><div class="gminis'+(mm.length===3?"":" two")+'">'+mm.join("")+"</div>";
   if(tdOn())b+='<div class="tdbar"><button class="gmini" data-act="td-send"'+(TD.busy?" disabled":"")+'>Send to Todoist</button>'+(TD.msg?'<span class="tdmsg'+(TD.bad?" bad":"")+'">'+esc(TD.msg)+"</span>":"")+"</div>";
   return panel("","Today at a glance",(tot?hrs(tot)+" · ":"")+doneN+" of "+allN+" done · tap to tick, arrow for details",b,"glance");
 }
@@ -927,8 +978,8 @@ function tomorrowHtml(plans){
 }
 function viewToday(){
   var td=today(),k=dayType(td),plans=ORDER.map(planTrack),inArc=td>=S.start&&td<=S.end,c=coach(plans),h="",pre="";
-  if(inArc&&k!=="rest"){pre=glanceHtml(plans)+tomorrowHtml(plans)}
-  else if(inArc&&k==="rest"){pre=panel("","Today at a glance","Senzu day",'<p class="txt muted">Rest. Nothing to tick.</p>',"glance")+tomorrowHtml(plans)}
+  if(inArc&&k!=="rest"){pre=arenaHtml()+glanceHtml(plans)+tomorrowHtml(plans)}
+  else if(inArc&&k==="rest"){pre=arenaHtml()+panel("","Today at a glance","Senzu day",'<p class="txt muted">Rest. Nothing to tick.</p>',"glance")+tomorrowHtml(plans)}
   h+='<section class="top"><div class="coach"><div class="sensei" aria-hidden="true" lang="ja">'+c.mark+'</div><div class="balloon"><span class="who">'+c.who+"</span>"+esc(c.msg)+(c.sub?"<small>"+esc(c.sub)+"</small>":"")+"</div></div>"+deadlinesHtml()+"</section>";
   if(inArc)h+=rivalHtml();
   if(inArc&&k!=="rest"){h+=sheetHtml(plans,true)}
@@ -964,6 +1015,7 @@ function viewPlan(){
 }
 function viewEvents(){
   var PL={top:"Top priority",high:"High",med:"Benchmark",low:"Optional"},STL={reg:"Registered",done:"Done",skip:"Skipping"},b="";
+  var cm=allContests(30);if(cm.length)b+='<div class="ev"><div class="evm"><h3>Contests, next 30 days</h3><ul class="cl">'+cm.map(cRow).join("")+"</ul></div></div>";
   b+='<p class="txt">Your first real quant tests come well before the institute\'s July ones. Yellow dates need action from you.</p>';
   EVENTS.slice().sort(function(x,y){return x.sort<y.sort?-1:x.sort>y.sort?1:0}).forEach(function(e){
     var st=S.ev[e.id]||"todo",go=e.pri==="top"||e.pri==="high",open=!!OPEN["ev-"+e.id];
@@ -1118,7 +1170,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&!re
 function auraLoop(ts){if(ts-auraLast>=83){auraLast=ts;auraFrame++;drawAura(auraFrame)}requestAnimationFrame(auraLoop)}
 
 /* ---------- render ---------- */
-function render(){
+function render(){cfFetch();
   var T=totals(),td=today(),inArc=td>=S.start&&td<=S.end,N=diff(S.start,S.end)+1,n=diff(S.start,td)+1,eb;
   if(td<S.start){var k=diff(td,S.start);eb="Opens in "+k+" day"+(k===1?"":"s")}else if(inArc)eb="Day "+n+" of "+N+" · Week "+(weekOf(td)+1);else eb="Chamber closed";
   document.getElementById("eyebrow").textContent=eb;
