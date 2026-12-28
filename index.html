@@ -655,6 +655,12 @@ var Q=[
 ];
 /* only the tracks in ORDER are trained this winter */
 Q=Q.filter(function(q){return ORDER.indexOf(q.t)>=0});
+/* Books first (28 Dec): Green Book, Mosteller and Brainstellar before everything else in probability */
+(function(){var BK=/^(Green Book [245]\.|Mosteller \d|Brainstellar (Easy|Medium|Hard, first))/;
+var probs=Q.filter(function(q){return q.t==="prob"}),bk=probs.filter(function(q){return BK.test(q.title)}),rest=probs.filter(function(q){return !BK.test(q.title)});
+bk.forEach(function(q){if(q.p===2)q.p=1});var g5=bk.filter(function(q){return /^Green Book 5\./.test(q.title)}).sort(function(x,y){return x.title<y.title?-1:1}),at=bk.indexOf(g5[0]);if(g5.length>1){bk=bk.filter(function(q){return g5.indexOf(q)<0});bk.splice(at,0,g5[0],g5[1],g5[2]||null);bk=bk.filter(Boolean)}
+Q=Q.filter(function(q){return q.t!=="prob"}).concat(bk,rest)})();
+
 
 /* Deadlines: things to do by a date, shown on Today */
 var A=[
