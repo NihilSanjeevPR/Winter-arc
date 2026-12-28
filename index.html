@@ -205,7 +205,7 @@ details.donebox>summary{cursor:pointer;min-height:44px;display:flex;align-items:
 .gminis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 2px}
 .gmini{min-height:40px;border:3px solid var(--ctl);background:var(--raise);color:var(--fg);font-family:var(--hud);font-weight:700;font-style:italic;font-size:14px;text-transform:uppercase}
 .tdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 2px}.tdbar .gmini{padding:0 14px;min-height:40px}.tdmsg{font-size:13px;opacity:.8;margin:6px 0 0}.tdmsg.bad{color:#ff8f8f;opacity:1}
-.gminis.one{grid-template-columns:minmax(0,1fr)}.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
+.gminis.one{grid-template-columns:minmax(0,1fr)}.gminis.two{grid-template-columns:repeat(2,minmax(0,1fr))}.gminis.az{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 6px}.gminis.wk{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.gminis.wk .gmini{font-size:12.5px;padding:0}.dailies.az{margin:4px 0 10px}
 .gmini[aria-pressed="true"]{background:var(--yellow);color:var(--onb);border-color:var(--ink)}
 .tl{list-style:none;margin:2px 0 0;padding:0}
 .tl li{position:relative;padding:5px 0 5px 18px;font-size:14.5px;line-height:1.35;color:var(--fg)}
@@ -528,10 +528,10 @@ var Q=[
 {id:"t02",t:"prob",p:1,h:2,title:"Mental math toolkit",d:"Arthur Benjamin, Secrets of Mental Math, chapters 1 to 3: left-to-right addition, two-digit by one-digit, squaring two-digit numbers. Memorise halves through twelfths as decimals."},
 {id:"p08",t:"prob",p:1,h:4,title:"Green Book 4.1 to 4.2",d:"Basic probability definitions and set operations, combinatorial analysis."},
 {id:"p15",t:"prob",p:1,h:2.5,title:"Mosteller 1 to 8",d:"Fifty Challenging Problems in Probability. Short problems, famous answers."},
-{id:"t08",t:"prob",p:1,h:1,title:"Number sequences, two sets: Optiver format",d:"Optiver's first test is 26 number sequences in 25 minutes, scored +1 and -1. First 15 minutes in the QuantVault sequence trainer, endless mode, which explains every answer: learn the usual patterns (differences of differences, alternating sequences, primes, squares and cubes, Fibonacci-style sums). Then QuantVault Number Logic sets 1 and 2, the real format: 26 sequences, one 25-minute clock, +1, -1 or 0 for a skip. About 15 net points is reported as competitive.",l:[["QuantVault sequence trainer","https://quantvault.org/number-sequence-test-practice.html"],["QuantVault Number Logic (Optiver)","https://quantvault.org/optiver-number-logic.html"]]},
+{id:"t08",t:"prob",p:1,h:1,title:"Number sequences, two sets: Optiver format",d:"Optiver's Number Logic test is 26 sequences in 25 minutes, scored +1 and -1. First 15 minutes on QuantProf Sequences Pro on an easy setting, to learn the usual patterns: differences of differences, alternating sequences, primes, squares and cubes, Fibonacci-style sums. Then QuantVault Number Logic sets 1 and 2, which copy the real format: 26 sequences, one 25-minute clock, +1, -1 or 0 for a skip. About 15 net points is reported as competitive.",l:[["QuantProf Sequences Pro","https://quantprof.org/games"],["QuantVault Number Logic (Optiver)","https://quantvault.org/optiver-number-logic.html"]]},
 {id:"p05",t:"prob",p:1,h:3,title:"Green Book 2.4 to 2.5",d:"Application of symmetry, series summation."},
 {id:"p09",t:"prob",p:1,h:4,title:"Green Book 4.3",d:"Conditional probability and Bayes' formula. Every problem in this section is a known interview question."},
-{id:"t07",t:"prob",p:1,h:1.5,title:"Eighty questions in eight minutes, three sittings",d:"The Optiver-style arithmetic test, where wrong answers cost marks. Do three sittings on different days and log each score.",l:[["TraderMath",L.tm]]},
+{id:"t07",t:"prob",p:1,h:1.5,title:"Eighty questions in eight minutes, three sittings",d:"The Optiver-style arithmetic test, where wrong answers cost marks. Do three sittings on different days and log each score. Use QuantProf's Optiver 80 in 8: same scoring, +1 right and -1 wrong.",l:[["QuantProf Optiver 80 in 8","https://quantprof.org/games"]]},
 {id:"p07",t:"prob",p:1,h:2.5,title:"Brainstellar Easy, second half",d:"Finish the Easy set.",l:[["Brainstellar",L.bs]]},
 {id:"t01",t:"prob",p:1,h:2,title:"Read Jane Street's Probability and Markets guide",d:"Short and free. It explains what an interviewer means by 'make me a market'.",l:[["The guide (PDF)",L.jsg]]},
 {id:"p01",t:"prob",p:1,h:3.5,title:"Chapter 9, part 1 of 4",d:"Every exercise in Blitzstein chapter 9 (conditional expectation, Adam's and Eve's laws), in order. Check circled-s ones against the Stat 110 solutions; check the rest with a quick simulation or a separate Claude chat that only checks your working. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
@@ -542,7 +542,7 @@ var Q=[
 {id:"p10",t:"prob",p:1,h:5,title:"Green Book 2.6 to 2.9",d:"Pigeonhole principle, modular arithmetic, induction, proof by contradiction."},
 {id:"t05",t:"prob",p:1,h:2,title:"Expected value and bet sizing",d:"Read up on the Kelly criterion, then six betting puzzles from Brainstellar or the Green Book. For each: what is the edge, and how much would you stake? Tower's group discussion on betting strategies has turned into a Kelly question.",l:[["Brainstellar",L.bs]]},
 {id:"p13",t:"prob",p:1,h:3.5,title:"Green Book 4.4",d:"Discrete and continuous distributions."},
-{id:"t22",t:"prob",p:1,h:1,title:"Number sequences, two more sets",d:"QuantVault Number Logic set 3, then the IMC 24-in-18 sequence test. Skip any you cannot see in 30 seconds; a wrong answer costs a point.",l:[["QuantVault Number Logic (Optiver)","https://quantvault.org/optiver-number-logic.html"],["QuantVault IMC 24 in 18","https://quantvault.org/imc-24-in-18.html"]]},
+{id:"t22",t:"prob",p:1,h:1,title:"Number sequences, two more sets",d:"QuantVault Number Logic set 3, then the IMC 24-in-18 sequence test. Skip any you cannot see in 30 seconds; a wrong answer costs a point.",l:[["QuantVault Number Logic (Optiver)","https://quantvault.org/optiver-number-logic.html"],["QuantVault IMC 24 in 18","https://quantvault.org/imc-24-in-18.html"]]},{id:"t24",t:"prob",p:2,h:2,title:"QuantProf Optiver problems, set 1",d:"On QuantProf's problem bank, filter to Optiver and work 12 problems. Give each 10 minutes on paper before the solution, and add any you missed to your redo list."},{id:"t25",t:"prob",p:2,h:2,title:"QuantProf Optiver problems, set 2",d:"Twelve more Optiver-tagged problems, now timed at 6 minutes each, closer to interview pace. Redo the misses from set 1 first."},
 {id:"p52",t:"prob",p:1,h:3.5,title:"Chapter 9, part 3 of 4",d:"Carry on in order. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p53",t:"prob",p:1,h:3,title:"Chapter 9, part 4 of 4",d:"Finish the chapter, then re-solve the three you found hardest from a blank page. Cap each exercise at 25 minutes: if stuck, read the solution, star it and re-solve it from blank two days later.",l:[["Stat 110",L.s110]]},
 {id:"p02",t:"prob",p:1,h:3,title:"Markov chains the interview way",d:"Skip Blitzstein's chapter 11 theory. Six problems solved with first-step equations: expected flips until HH and until HTH, gambler's ruin with a fair and an unfair coin, the expected rolls until a six, and a simple three-state chain. Write the states, then one equation per state."},
@@ -550,7 +550,7 @@ var Q=[
 {id:"p14",t:"prob",p:1,h:4.5,title:"Green Book 4.5",d:"Expected value, variance and covariance. Linearity of expectation and indicator variables should become your first move."},
 {id:"t23",t:"prob",p:1,h:1.5,title:"Card expected-value set",d:"Cards are the most common prop in trading interviews. Work these without paper: the mean and standard deviation of the sum of three cards, and how both change with more cards; draw four and drop the lowest against draw three and replace the lowest; the expected maximum of k cards; with and without replacement. Then make up two variants and solve them."},
 {id:"p12",t:"prob",p:1,h:3,title:"Brainstellar Medium, set 2",d:"Next twelve, same rules.",l:[["Brainstellar",L.bs]]},
-{id:"t15",t:"prob",p:1,h:1.5,title:"Eighty in eight, sittings 4 to 6",d:"Three more sittings on different days. Aim to beat your best from the first three, with fewer wrong answers rather than more attempts.",l:[["TraderMath",L.tm]]},
+{id:"t15",t:"prob",p:1,h:1.5,title:"Eighty in eight, sittings 4 to 6",d:"Three more sittings on different days. Aim to beat your best from the first three, with fewer wrong answers rather than more attempts.",l:[["QuantProf Optiver 80 in 8","https://quantprof.org/games"]]},
 {id:"p22",t:"prob",p:1,h:2.5,title:"Mosteller 16 to 23",d:"Next eight."},
 {id:"p17",t:"prob",p:1,h:3,title:"Order statistics",d:"Green Book 4.6, plus the order statistics section of Blitzstein chapter 8. Expected maximum and minimum of uniforms and of dice."},
 {id:"p59",t:"prob",p:1,h:3,title:"Heard on the Street, quantitative questions, first third",d:"Timothy Crack's book, the purely quantitative chapter. Try each question for ten minutes before the answer, aloud, as if an interviewer were listening. Seniors name this book for almost every quant and trading firm."},
@@ -768,7 +768,7 @@ function todayList(P){
 function totals(){
   var xp=0,core=0,n=0,c=0,k=0;
   Q.forEach(function(q){if(q.p===1)core+=xpOf(q);if(S.done[q.id]){xp+=xpOf(q);n+=q.n||0;c+=q.c||0;k+=q.k||0}});
-  for(var d in S.daily){var o=S.daily[d];if(o){if(o.z)xp+=5;if(o.r)xp+=5;if(o.e)xp+=5;if(o.a)xp+=5}}
+  for(var d in S.daily){var o=S.daily[d];if(o){if(o.z)xp+=5;if(o.q)xp+=5;if(o.r)xp+=5;if(o.e)xp+=5;if(o.a)xp+=5}}
   var fi=0,at=0,nextAt=null,nextName=null;
   for(var i=0;i<FORMS.length;i++){if(xp>=FORMS[i][1]*core){fi=i;at=Math.ceil(FORMS[i][1]*core);if(FORMS[i+1]){nextAt=Math.ceil(FORMS[i+1][1]*core);nextName=FORMS[i+1][0]}else{nextAt=null;nextName=null}}}
   return {xp:xp,core:core,fi:fi,form:FORMS[fi][0],at:at,nextAt:nextAt,nextName:nextName,n:n,c:c,k:k};
@@ -778,7 +778,7 @@ function instinct(){
   for(var i=0;i<INSTINCT_AT.length;i++)if(best>=INSTINCT_AT[i])lvl=i+1;
   return {best:best,lvl:lvl,name:INSTINCT[lvl],next:lvl<3?INSTINCT_AT[lvl]:null,nextName:lvl<3?INSTINCT[lvl+1]:null};
 }
-function activeDays(){var m={};for(var id in S.done)m[S.done[id]]=1;for(var d in S.daily){var o=S.daily[d];if(o&&(o.z||o.r||o.e||o.a))m[d]=1}return m}
+function activeDays(){var m={};for(var id in S.done)m[S.done[id]]=1;for(var d in S.daily){var o=S.daily[d];if(o&&(o.z||o.q||o.r||o.e||o.a))m[d]=1}return m}
 function trainedDays(){var m=activeDays(),n=0;for(var d in m)if(d>=S.start)n++;return n}
 function missedYesterday(){var td=today(),y=addDays(td,-1);if(y<S.start||td>S.end)return false;var k=dayType(y);if(k==="rest"||k==="off")return false;return !activeDays()[y]}
 function weekCount(){return Math.max(1,Math.ceil((diff(S.start,S.end)+1)/7))}
@@ -863,9 +863,9 @@ function deadlinesHtml(){
 function dailiesHtml(){
   var td=today(),o=S.daily[td]||{};
   function b(key,t,s){return '<button class="dbtn" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'"><b>'+t+"</b><span>"+s+"</span></button>"}
-  return '<div class="grp"><span class="gchip plain"><span>Gravity room, every day</span></span><span class="gsub">10 minutes · +5 ki</span></div>'+
-    '<div class="dailies">'+b("z","Zetamac","1 warm-up, 3 scored, 2 on your weakest operation")+"</div>"+
-    '<div class="zrow"><label for="z-score">Best Zetamac today</label><input id="z-score" type="number" inputmode="numeric" min="0" max="200" value="'+(o.zs||"")+'" data-act="zs"><a href="'+L.zeta+'" target="_blank" rel="noopener">Open Zetamac</a></div>'+instinctLine();
+  return '<div class="grp"><span class="gchip plain"><span>Gravity room, every day</span></span><span class="gsub">15 minutes · +5 ki each</span></div>'+
+    '<div class="dailies">'+b("z","Zetamac","1 warm-up, 3 scored, 2 on your weakest operation")+b("q","Sequences","One QuantProf Sequences Pro run, 3 minutes")+"</div>"+
+    '<div class="zrow"><label for="z-score">Best Zetamac today</label><input id="z-score" type="number" inputmode="numeric" min="0" max="200" value="'+(o.zs||"")+'" data-act="zs"><a href="'+L.zeta+'" target="_blank" rel="noopener">Open Zetamac</a><a href="https://quantprof.org/games" target="_blank" rel="noopener">Open QuantProf</a></div>'+instinctLine();
 }
 function instinctLine(){
   var I=instinct();
@@ -909,7 +909,7 @@ function glanceHtml(plans){
       b+=rowHtml({id:q.id,t:q.t,title:q.title,done:done,meta:'<span class="gh">'+hrs(q.h)+"</span>",body:"<p>"+esc(q.d)+"</p>"+linksHtml(q.l),glance:1})});
   });
   var o=S.daily[td]||{};function m(key,t){return '<button class="gmini" data-act="daily" data-id="'+key+'" aria-pressed="'+!!o[key]+'">'+t+"</button>"}
-  b+='<div class="gt"><b>Gravity room</b><span>10 min</span></div><div class="gminis one">'+m("z","Zetamac")+"</div>";
+  b+='<div class="gt"><b>Gravity room</b><span>15 min</span></div><div class="gminis two">'+m("z","Zetamac")+m("q","Sequences")+"</div>";
   if(tdOn())b+='<div class="tdbar"><button class="gmini" data-act="td-send"'+(TD.busy?" disabled":"")+'>Send to Todoist</button>'+(TD.msg?'<span class="tdmsg'+(TD.bad?" bad":"")+'">'+esc(TD.msg)+"</span>":"")+"</div>";
   return panel("","Today at a glance",(tot?hrs(tot)+" · ":"")+doneN+" of "+allN+" done · tap to tick, arrow for details",b,"glance");
 }
